@@ -77,7 +77,7 @@ page1:
         done: "Done when external pools stay empty."
       - num: 5
         lead: "Check against the rules."
-        text: "Work through the five rules on the right, top to bottom."
+        text: "Work through the four rules on the right, top to bottom."
         done: "Done when none of them is broken."
     foot: The symbols for each step sit on the left under the same number.
 
@@ -129,16 +129,14 @@ page1:
 
   side:
     - num: 5
-      title: "Check: the five rules"
+      title: "Check: the four rules"
       rules:
         - lead: "One in, one out."
           text: "Exactly one arrow out of a task. Two are a hidden AND."
         - lead: "What splits, merges alike."
-          text: "An XOR merges an XOR, an AND an AND, else an end of its own."
+          text: "An XOR merges an XOR, an AND an AND. Every unmerged branch gets its own end."
         - lead: "Gateways don't decide."
           text: "The task before decides, the gateway only routes."
-        - lead: "Waiting isn't work."
-          text: "'Wait for approval' is an intermediate event, not a task."
         - lead: "Pools speak only by message."
           text: "Never a sequence flow between pools, never a message flow within one."
     - num: 2
@@ -153,7 +151,7 @@ page1:
         - lead: "Pool: who, not what."
           text: "'HR Department', 'SAP', or the process name."
         - lead: "One task = one result."
-          text: "One person, one sitting, one result."
+          text: "One person, one result."
 
 # ════════════════════ PAGE 2 — events & practice ════════════════════
 page2:

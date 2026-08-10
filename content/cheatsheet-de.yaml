@@ -77,7 +77,7 @@ page1:
         done: "Fertig, wenn fremde Pools leer sind."
       - num: 5
         lead: "Gegen die Regeln prüfen."
-        text: "Die fünf Regeln rechts von oben nach unten durchgehen."
+        text: "Die vier Regeln rechts von oben nach unten durchgehen."
         done: "Fertig, wenn keine davon verletzt ist."
     foot: Zu jedem Schritt stehen die Symbole links unter derselben Ziffer.
 
@@ -129,16 +129,14 @@ page1:
 
   side:
     - num: 5
-      title: "Prüfen: die fünf Regeln"
+      title: "Prüfen: die vier Regeln"
       rules:
         - lead: "Ein Eingang, ein Ausgang."
           text: "Genau ein Pfeil aus einer Aufgabe. Zwei sind ein verstecktes AND."
         - lead: "Was sich öffnet, schließt sich gleich."
-          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND, sonst eigenes Ende."
+          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND. Jeder nicht zusammengeführte Zweig bekommt ein eigenes Ende."
         - lead: "Gateways entscheiden nicht."
           text: "Entschieden wird in der Aufgabe davor, das Gateway lenkt nur."
-        - lead: "Warten ist keine Arbeit."
-          text: "„Auf Freigabe warten“ ist ein Zwischenereignis, keine Aufgabe."
         - lead: "Pools sprechen nur über Nachrichten."
           text: "Zwischen Pools nie ein Sequenzfluss, im Pool nie ein Nachrichtenfluss."
     - num: 2
@@ -153,7 +151,7 @@ page1:
         - lead: "Pool: wer, nicht was."
           text: "„Personalabteilung“, „SAP“, oder der Prozessname."
         - lead: "Eine Aufgabe = ein Ergebnis."
-          text: "Eine Person, ein Termin, ein Ergebnis."
+          text: "Eine Person, ein Ergebnis."
 
 # ════════════════════ SEITE 2 — Ereignisse & Praxis ════════════════════
 page2:

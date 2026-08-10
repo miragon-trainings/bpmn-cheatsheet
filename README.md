@@ -17,7 +17,7 @@ symbols at full size, twenty as a hint, so a newcomer knows where to start.
 
 | | Contents |
 |---|---|
-| **Page 1** | An example process · "How to build your first model" in five steps · "From text to model" with extraction rules · the vocabulary for a first model · the five ground rules · naming conventions |
+| **Page 1** | An example process · "How to build your first model" in five steps · "From text to model" with extraction rules · the vocabulary for a first model · the four ground rules · naming conventions |
 | **Page 2** | The full event matrix (13 types × 8 variants) · gateway behavior when splitting and merging · common mistakes (deadlock, multi-merge, livelock) with wrong/right illustrations · a "there's more" register |
 
 ## Build it yourself
