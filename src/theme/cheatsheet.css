@@ -787,8 +787,12 @@ body {
   font-size: 5.21pt;
   line-height: 1.15;
   color: var(--text-muted);
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  /* Break only at the soft hyphens (U+00AD) placed on syllable boundaries in
+     the labels, and show a "-" at the break. Headless Chromium ships no
+     hyphenation dictionary, so `hyphens: auto` does nothing; `overflow-wrap`
+     would break mid-syllable without a hyphen — hence neither. */
+  hyphens: manual;
+  hyphenate-character: "-";
 }
 
 /* ── Symbolgrößen: normalised on measured ink extent ────────────────────── */

@@ -234,48 +234,48 @@ page2:
       - title: Wenn etwas dazwischenkommt
         hint: alle 13 Typen auf Seite 2
         glyphs:
-          - { icon: intermediate-event-catch-error, label: Fehler }
-          - { icon: intermediate-event-catch-escalation, label: Eskalation }
-          - { icon: intermediate-event-catch-signal, label: Signal }
-          - { icon: intermediate-event-catch-condition, label: Bedingung }
+          - { icon: intermediate-event-catch-error, label: Feh­ler }
+          - { icon: intermediate-event-catch-escalation, label: Es­ka­la­ti­on }
+          - { icon: intermediate-event-catch-signal, label: Sig­nal }
+          - { icon: intermediate-event-catch-condition, label: Be­din­gung }
       - title: Wer oder was arbeitet
         hint: ändert die Ausführung
         glyphs:
-          - { icon: manual-task, label: Manuell }
+          - { icon: manual-task, label: Ma­nu­ell }
           - { icon: script-task, label: Skript }
-          - { icon: business-rule-task, label: Regel }
-          - { icon: send-task, label: Senden }
+          - { icon: business-rule-task, label: Re­gel }
+          - { icon: send-task, label: Sen­den }
       - title: Wie oft, wie tief
         hint: Wiederholung, Verschachtelung
         glyphs:
-          - { icon: loop-marker, label: Schleife }
-          - { icon: parallel-mi-marker, label: Mehrfach }
-          - { icon: subprocess-expanded, label: Aufgeklappt }
-          - { icon: call-activity, label: Aufruf }
+          - { icon: loop-marker, label: Schlei­fe }
+          - { icon: parallel-mi-marker, label: Mehr­fach }
+          - { icon: subprocess-expanded, label: Auf­ge­klappt }
+          - { icon: call-activity, label: Auf­ruf }
       - title: Weitere Gateways und Enden
         hint: erst nach XOR und AND
         glyphs:
-          - { icon: gateway-or, label: Inklusiv }
-          - { icon: gateway-eventbased, label: Ereignis }
-          - { icon: gateway-complex, label: Komplex }
-          - { icon: end-event-terminate, label: Terminierung }
+          - { icon: gateway-or, label: In­klu­siv }
+          - { icon: gateway-eventbased, label: Er­eig­nis }
+          - { icon: gateway-complex, label: Kom­plex }
+          - { icon: end-event-terminate, label: Ter­mi­nie­rung }
       - title: Daten und Beiwerk
         hint: rund um den Ablauf
         glyphs:
-          - { icon: data-store, label: Speicher }
-          - { icon: data-input, label: Eingabe }
-          - { icon: data-output, label: Ausgabe }
-          - { icon: group, label: Gruppe }
+          - { icon: data-store, label: Spei­cher }
+          - { icon: data-input, label: Ein­ga­be }
+          - { icon: data-output, label: Aus­ga­be }
+          - { icon: group, label: Grup­pe }
       # Jedes hier ist das Pendant zu etwas, das die Karte schon zeigt:
       # Empfangen↔Senden, Sequenziell↔Parallel, Bedingt↔Standardfluss,
       # Kompensations-Marker↔Kompensations-Ereignis (in der Matrix).
       - title: Die Gegenstücke
         hint: Pendant zum bereits Gezeigten
         glyphs:
-          - { icon: receive-task, label: Empfangen }
-          - { icon: sequential-mi-marker, label: Sequenziell }
-          - { icon: conditional-flow, label: Bedingter Fluss }
-          - { icon: compensation-marker, label: Kompensation }
+          - { icon: receive-task, label: Emp­fan­gen }
+          - { icon: sequential-mi-marker, label: Se­quen­zi­ell }
+          - { icon: conditional-flow, label: Be­ding­ter Fluss }
+          - { icon: compensation-marker, label: Kom­pen­sa­ti­on }
 
   side:
     - title: Gateway-Verhalten
