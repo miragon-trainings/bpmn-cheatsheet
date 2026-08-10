@@ -1,0 +1,12 @@
+node_modules/
+
+# Build-Zwischenstände. Das fertige PDF unter out/ ist eingecheckt, damit man
+# es ohne Build-Lauf herunterladen kann.
+out/*.html
+out/resources/
+
+# Wird vom Build aus content/*.bpmn erzeugt — kein Quellartefakt.
+content/*.svg
+
+.DS_Store
+.idea/

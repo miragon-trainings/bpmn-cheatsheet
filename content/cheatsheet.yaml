@@ -1,0 +1,356 @@
+# BPMN 2.0 Cheat Sheet — Inhalt des zweiseitigen Referenzblatts.
+# Gebaut mit: npm run build
+#
+# Two A4-landscape pages, meant for duplex print onto one physical sheet:
+#   page1 — the elements you look up while modelling
+#   page2 — the event matrix at full width, plus gateway semantics and pitfalls
+#
+# `icon` values are bpmn-font glyph names WITHOUT the "bpmn-icon-" prefix.
+# Where the font has no glyph or an imprecise one, `svg` carries an inline
+# symbol instead. Matrix cells are bare glyph names or null (= combination not
+# allowed in BPMN).
+
+title: BPMN 2.0
+subtitle: Die wichtigsten Elemente der Business Process Model and Notation auf einen Blick
+footer: Symbolik nach OMG BPMN 2.0.2 · Symbolschrift bpmn-font (SIL OFL 1.1)
+
+# ════════════════════ SEITE 1 — für das erste eigene Modell ════════════════════
+# Aufbau: Beispiel + Bauplan (Band 1) · Vokabular + Regeln/Benennung (Band 2) ·
+# Register "es gibt noch mehr" (Band 3). Die Schrittziffern des Bauplans sind
+# dieselben wie die Gruppenziffern im Vokabular — deshalb stehen sie als Daten
+# in der YAML und nicht als CSS-Zähler.
+page1:
+  example:
+    core: true
+    title: "Beispiel: Urlaubsantrag"
+    figure:
+      hero: true
+      # viewBox 860 breit => 1 Einheit = 0,2 mm. Die viewBox-Breite ist die
+      # einzige Stellschraube für die Schriftgröße im Bild: 12 Einheiten = 6,8 pt.
+      # Erzeugt aus content/beispielprozess.bpmn durch
+      # `npm run build` — echtes BPMN, gezeichnet von bpmn-js.
+      svgFile: beispielprozess.svg
+      caption:
+        lead: So liest du das Bild
+        text: Von außen kommt der Antrag, die Raute teilt nach ja und nein — beide Wege laufen wieder zusammen.
+
+  # Die Prosa, aus der das Diagramm gelesen wurde. Die markierten Wendungen sind
+  # genau die, aus denen Elemente werden — die Liste darunter nennt die Regel.
+  extract:
+    title: Vom Text zum Modell
+    prose: >-
+      <b>Sobald ein Urlaubsantrag eingeht</b>, <b>prüft die Führungskraft</b> ihn.
+      <b>Dauert das länger als fünf Tage</b>, ist die Frist verstrichen.
+      <b>Ist der Antrag genehmigt</b>, <b>trägt der HR-Service den Urlaub ein</b>,
+      <b>sonst begründet er die Absage</b>. Danach <b>teilt er die Entscheidung mit</b>.
+    rules:
+      - lead: "Was löst aus?"
+        text: "Wird zum Startereignis — hier der eingehende Antrag."
+      - lead: "Wer tut was?"
+        text: "Jedes „X tut Y“ wird zur Aufgabe in der Lane von X."
+      - lead: "Wovon hängt es ab?"
+        text: "Jedes „ob“, „falls“, „sonst“ wird zum Gateway mit Frage."
+      - lead: "Was kommt dazwischen?"
+        text: "Fristen und Ausnahmen werden zu angehefteten Ereignissen."
+      - lead: "Wann ist Schluss?"
+        text: "Jedes fachliche Ergebnis wird zu einem eigenen Ende."
+
+  plan:
+    kicker: IN FÜNF SCHRITTEN
+    title: So baust du dein erstes Modell
+    steps:
+      - num: 1
+        lead: "Gerüst bauen."
+        text: "Startereignis, zwei bis fünf Aufgaben, Endereignis — in einer Linie."
+        done: "Fertig, wenn jedes Ergebnis sein eigenes Ende hat."
+      - num: 2
+        lead: "Benennen."
+        text: "Aufgaben als Verb + Objekt, Ereignisse als Zustand."
+        done: "Fertig, wenn jeder Kasten ohne Rückfrage verständlich ist."
+      - num: 3
+        lead: "Verzweigungen setzen."
+        text: "Wo sich der Weg teilt, kommt eine Raute — mit einer Frage daran."
+        done: "Fertig, wenn jeder Zweig zusammengeführt ist oder eigen endet."
+      - num: 4
+        lead: "Beteiligte ergänzen."
+        text: "Ein Pool für deine Organisation, darin je Rolle eine Lane."
+        done: "Fertig, wenn fremde Pools leer sind."
+      - num: 5
+        lead: "Gegen die Regeln prüfen."
+        text: "Die fünf Regeln rechts von oben nach unten durchgehen."
+        done: "Fertig, wenn keine davon verletzt ist."
+    foot: Zu jedem Schritt stehen die Symbole links unter derselben Ziffer.
+
+  vocab:
+    title: Das Vokabular für dein erstes Modell
+    forms:
+      head: Die vier Formen — mehr Grundformen hat BPMN nicht
+      items:
+        - { icon: start-event-none, label: "Kreis = Ereignis", text: "Etwas passiert." }
+        - { icon: task, label: "Rechteck = Aufgabe", text: "Etwas wird getan." }
+        - { icon: gateway-none, label: "Raute = Gateway", text: "Der Weg teilt sich." }
+        - { icon: connection, label: "Pfeil = Sequenzfluss", text: "Was danach kommt." }
+    groups:
+      - num: 1
+        title: Das Gerüst
+        items:
+          - { icon: start-event-message, label: "Start: Nachricht", text: "Antrag, Mail oder Bestellung." }
+          - { icon: start-event-timer, label: "Start: Zeit", text: "Zu einem Termin oder zyklisch." }
+          - { icon: end-event-none, label: Endereignis, text: "Dicker Rand, eines je Ergebnis." }
+          - { icon: subprocess-collapsed, label: Teilprozess, text: "Klappt Details weg." }
+      - num: 2
+        title: Die Arbeit
+        items:
+          - { icon: user-task, label: Benutzeraufgabe, text: "Ein Mensch am Formular." }
+          - { icon: service-task, label: Serviceaufgabe, text: "Ein System, ohne Zutun." }
+          - { icon: intermediate-event-catch-message, label: Nachricht abwarten, text: "Hält an. Keine Aufgabe!" }
+          - { icon: data-object, label: Datenobjekt, text: "Das Dokument im Prozess." }
+      - num: 3
+        title: Wo der Weg sich teilt
+        items:
+          - { icon: gateway-xor, label: "Exklusiv (XOR)", text: "Entweder — oder." }
+          - { icon: gateway-parallel, label: "Parallel (AND)", text: "Und. Alle Ausgänge zugleich." }
+          - { icon: default-flow, label: Standardfluss, text: "Sonst-Zweig mit Querstrich." }
+          - { icon: intermediate-event-catch-timer, label: Frist am Rand, text: "Bricht die Aufgabe ab." }
+      - num: 4
+        title: Die Beteiligten
+        items:
+          - { icon: participant, label: Pool, text: "Ein Beteiligter oder System." }
+          - { icon: lane, label: Lane, text: "Teilt den Pool auf." }
+          # Die Schrift hat kein Nachrichtenfluss-Glyph — nur connection,
+          # connection-multi, conditional-flow und default-flow.
+          - label: Nachrichtenfluss
+            text: "Nur so reden Pools."
+            svg: >
+              <svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="7" r="2.6"/>
+              <path d="M7 7 H29" stroke-dasharray="4 3"/><path d="M29.5 3.4 L36.5 7 L29.5 10.6"/></svg>
+          - { icon: text-annotation, label: Anmerkung, text: "Was Symbole nicht sagen." }
+
+  side:
+    - num: 5
+      title: "Prüfen: die fünf Regeln"
+      rules:
+        - lead: "Ein Eingang, ein Ausgang."
+          text: "Genau ein Pfeil aus einer Aufgabe. Zwei sind ein verstecktes AND."
+        - lead: "Was sich öffnet, schließt sich gleich."
+          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND — sonst eigenes Ende."
+        - lead: "Gateways entscheiden nicht."
+          text: "Entschieden wird in der Aufgabe davor — die Raute lenkt nur."
+        - lead: "Warten ist keine Arbeit."
+          text: "„Auf Freigabe warten“ ist ein Zwischenereignis, keine Aufgabe."
+        - lead: "Pools sprechen nur über Nachrichten."
+          text: "Zwischen Pools nie ein Sequenzfluss, im Pool nie ein Nachrichtenfluss."
+    - num: 2
+      title: So benennst du
+      rules:
+        - lead: "Aufgabe: Verb + Objekt."
+          text: "„Antrag prüfen“ — nicht „Prüfung“."
+        - lead: "Gateway: eine Frage."
+          text: "„Genehmigt?“ — jeder Ausgang trägt die Antwort."
+        - lead: "Ereignis: Substantiv + Partizip."
+          text: "„Antrag eingegangen“ — der Zustand, nicht die Tätigkeit."
+        - lead: "Pool: wer, nicht was."
+          text: "„Personalabteilung“, „SAP“ — nie der Prozessname."
+        - lead: "Eine Aufgabe = ein Ergebnis."
+          text: "Eine Person, ein Termin, ein Ergebnis."
+
+# ════════════════════ SEITE 2 — Ereignisse & Praxis ════════════════════
+page2:
+  heading: BPMN 2.0 — Ereignisse
+  subtitle: Alle Ereignistypen in ihren zulässigen Ausprägungen, dazu Gateway-Verhalten und typische Fehler
+
+  eventMatrix:
+    title: Ereignis-Matrix
+    note: Ereignisse beschreiben, was im Prozess passiert. Leere Felder sind in BPMN nicht zulässig.
+    columnGroups:
+      - { label: Start, span: 3 }
+      - { label: Zwischen, span: 4 }
+      - { label: Ende, span: 1 }
+    columns:
+      - Standard
+      - Teilprozess unterbrechend
+      - Teilprozess nicht unterbrechend
+      - Eingetreten
+      - Angeheftet unterbrechend
+      - Angeheftet nicht unterbrechend
+      - Ausgelöst
+      - Standard
+    rows:
+      - label: Blanko
+        text: Untypisiert; markiert Anfang und Ende.
+        cells: [start-event-none, null, null, null, null, null, intermediate-event-none, end-event-none]
+
+      - label: Nachricht
+        text: Empfang und Versand von Nachrichten.
+        cells: [start-event-message, start-event-message, start-event-non-interrupting-message, intermediate-event-catch-message, intermediate-event-catch-message, intermediate-event-catch-non-interrupting-message, intermediate-event-throw-message, end-event-message]
+
+      - label: Timer
+        text: Zeitpunkt, Zeitspanne oder Zyklus.
+        cells: [start-event-timer, start-event-timer, start-event-non-interrupting-timer, intermediate-event-catch-timer, intermediate-event-catch-timer, intermediate-event-catch-non-interrupting-timer, null, null]
+
+      - label: Eskalation
+        text: Meldung an die nächsthöhere Verantwortliche.
+        cells: [null, start-event-escalation, start-event-non-interrupting-escalation, null, intermediate-event-catch-escalation, intermediate-event-catch-non-interrupting-escalation, intermediate-event-throw-escalation, end-event-escalation]
+
+      - label: Bedingung
+        text: Reaktion auf veränderte Bedingungen.
+        cells: [start-event-condition, start-event-condition, start-event-non-interrupting-condition, intermediate-event-catch-condition, intermediate-event-catch-condition, intermediate-event-catch-non-interrupting-condition, null, null]
+
+      - label: Link
+        text: Verbindet zwei Stellen desselben Prozesses.
+        cells: [null, null, null, intermediate-event-catch-link, null, null, intermediate-event-throw-link, null]
+
+      - label: Fehler
+        text: Auslösen und Behandeln definierter Fehler.
+        cells: [null, start-event-error, null, null, intermediate-event-catch-error, null, null, end-event-error]
+
+      - label: Abbruch
+        text: Nur an Transaktionen; bricht diese ab.
+        cells: [null, null, null, null, intermediate-event-catch-cancel, null, null, end-event-cancel]
+
+      - label: Kompensation
+        text: Macht bereits Erledigtes rückgängig.
+        cells: [null, start-event-compensation, null, null, intermediate-event-catch-compensation, null, intermediate-event-throw-compensation, end-event-compensation]
+
+      - label: Signal
+        text: Broadcast; beliebig viele Empfänger reagieren.
+        cells: [start-event-signal, start-event-signal, start-event-non-interrupting-signal, intermediate-event-catch-signal, intermediate-event-catch-signal, intermediate-event-catch-non-interrupting-signal, intermediate-event-throw-signal, end-event-signal]
+
+      - label: Mehrfach
+        text: Eines von mehreren Ereignissen tritt ein.
+        cells: [start-event-multiple, start-event-multiple, start-event-non-interrupting-multiple, intermediate-event-catch-multiple, intermediate-event-catch-multiple, intermediate-event-catch-non-interrupting-multiple, intermediate-event-throw-multiple, end-event-multiple]
+
+      - label: Mehrfach / Parallel
+        text: Alle genannten Ereignisse treten ein.
+        cells: [start-event-parallel-multiple, start-event-parallel-multiple, start-event-non-interrupting-parallel-multiple, intermediate-event-catch-parallel-multiple, intermediate-event-catch-parallel-multiple, intermediate-event-catch-non-interrupting-parallel-multiple, null, null]
+
+      - label: Terminierung
+        text: Beendet die Prozessinstanz sofort.
+        cells: [null, null, null, null, null, null, null, end-event-terminate]
+
+  more:
+    title: Es gibt noch mehr
+    note: "Alles hier ist gültiges BPMN. Für dein erstes Modell brauchst du nichts davon — schlag es nach, wenn der Fall wirklich auftritt."
+    groups:
+      - title: Wenn etwas dazwischenkommt
+        hint: alle 13 Typen auf Seite 2
+        glyphs:
+          - { icon: intermediate-event-catch-error, label: Fehler }
+          - { icon: intermediate-event-catch-escalation, label: Eskalation }
+          - { icon: intermediate-event-catch-signal, label: Signal }
+          - { icon: intermediate-event-catch-condition, label: Bedingung }
+      - title: Wer oder was arbeitet
+        hint: ändert die Ausführung
+        glyphs:
+          - { icon: manual-task, label: Manuell }
+          - { icon: script-task, label: Skript }
+          - { icon: business-rule-task, label: Regel }
+          - { icon: send-task, label: Senden }
+      - title: Wie oft, wie tief
+        hint: Wiederholung, Verschachtelung
+        glyphs:
+          - { icon: loop-marker, label: Schleife }
+          - { icon: parallel-mi-marker, label: Mehrfach }
+          - { icon: subprocess-expanded, label: Aufgeklappt }
+          - { icon: call-activity, label: Aufruf }
+      - title: Weitere Gateways und Enden
+        hint: erst nach XOR und AND
+        glyphs:
+          - { icon: gateway-or, label: Inklusiv }
+          - { icon: gateway-eventbased, label: Ereignis }
+          - { icon: gateway-complex, label: Komplex }
+          - { icon: end-event-terminate, label: Terminierung }
+      - title: Daten und Beiwerk
+        hint: rund um den Ablauf
+        glyphs:
+          - { icon: data-store, label: Speicher }
+          - { icon: data-input, label: Eingabe }
+          - { icon: data-output, label: Ausgabe }
+          - { icon: group, label: Gruppe }
+
+  side:
+    - title: Gateway-Verhalten
+      note: Dasselbe Symbol verhält sich beim Verzweigen anders als beim Zusammenführen.
+      table:
+        columns: [Gateway, Verzweigen, Zusammenführen]
+        rows:
+          - ["Exklusiv (XOR)", "Genau ein Pfad; die Bedingungen müssen sich ausschließen", "Wartet nicht — jeder ankommende Token läuft sofort weiter"]
+          - ["Parallel (AND)", "Alle Pfade gleichzeitig", "Wartet auf alle eingehenden Pfade"]
+          - ["Inklusiv (OR)", "Ein oder mehrere Pfade", "Wartet auf alle tatsächlich aktivierten Pfade"]
+          - ["Ereignisbasiert", "Das zuerst eintretende Ereignis gewinnt", "Über ein exklusives Gateway zusammenführen"]
+
+    - title: Typische Fehler
+      note: Fast alle Modellierungsfehler entstehen an Gateway-Paaren, die nicht zusammenpassen.
+      cases:
+        # Verzweigungsbilder: Gateway → zwei parallele Zweige mit je einer
+        # Aufgabe → Gateway. Die Aufgaben sind nötig, damit die Zweige nicht
+        # als ein Rechteck gelesen werden.
+        - name: Deadlock
+          text: Ein XOR aktiviert nur einen Pfad, das AND dahinter wartet aber auf beide. Der Token bleibt für immer stehen.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M11.5 23.5 L20.5 32.5 M20.5 23.5 L11.5 32.5"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M124 21 V35 M117 28 H131"/>
+            <path d="M134 28 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M11.5 23.5 L20.5 32.5 M20.5 23.5 L11.5 32.5"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M119.5 23.5 L128.5 32.5 M128.5 23.5 L119.5 32.5"/>
+            <path d="M134 28 H140"/></svg>
+
+        - name: Multimerge
+          text: Ein AND verzweigt auf zwei Pfade, das XOR dahinter leitet beide einzeln weiter. Alles danach läuft doppelt.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M16 21 V35 M9 28 H23"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M119.5 23.5 L128.5 32.5 M128.5 23.5 L119.5 32.5"/>
+            <path d="M134 28 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M16 21 V35 M9 28 H23"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M124 21 V35 M117 28 H131"/>
+            <path d="M134 28 H140"/></svg>
+
+        - name: Livelock
+          text: Ein AND in der Schleife erzeugt bei jedem Durchlauf einen zusätzlichen Token. Die Schleife endet nie.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 20 H12"/>
+            <path d="M22 10 L32 20 L22 30 L12 20 Z"/><path d="M17.5 15.5 L26.5 24.5 M26.5 15.5 L17.5 24.5"/>
+            <path d="M32 20 H52"/><path d="M49 17 L52 20 L49 23"/>
+            <rect x="52" y="10" width="36" height="20" rx="3"/>
+            <path d="M88 20 H104"/><path d="M101 17 L104 20 L101 23"/>
+            <path d="M114 10 L124 20 L114 30 L104 20 Z"/><path d="M114 13 V27 M107 20 H121"/>
+            <path d="M114 30 V48 H22 V30"/><path d="M19 33 L22 30 L25 33"/>
+            <path d="M124 20 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 20 H12"/>
+            <path d="M22 10 L32 20 L22 30 L12 20 Z"/><path d="M17.5 15.5 L26.5 24.5 M26.5 15.5 L17.5 24.5"/>
+            <path d="M32 20 H52"/><path d="M49 17 L52 20 L49 23"/>
+            <rect x="52" y="10" width="36" height="20" rx="3"/>
+            <path d="M88 20 H104"/><path d="M101 17 L104 20 L101 23"/>
+            <path d="M114 10 L124 20 L114 30 L104 20 Z"/><path d="M109.5 15.5 L118.5 24.5 M118.5 15.5 L109.5 24.5"/>
+            <path d="M114 30 V48 H22 V30"/><path d="M19 33 L22 30 L25 33"/>
+            <path d="M124 20 H140"/></svg>

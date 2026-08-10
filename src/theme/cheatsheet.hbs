@@ -1,0 +1,269 @@
+{{! Two-page reference sheet — A4 landscape, no cover.
+    Page 1: the elements you look up while modelling.
+    Page 2: the event matrix at full width, plus gateway semantics and pitfalls.
+    Each page is a fixed-height flex column, so its footer pins to the bottom
+    and the page break lands exactly where intended.
+
+    Symbols are bpmn-font glyphs (icon) or, where the font has no glyph or an
+    imprecise one, an inline SVG carried in the data (svg). }}
+
+{{#*inline "symbol"}}
+  {{#if icon}}<span class="sym bpmn-icon-{{icon}}"></span>{{else}}<span class="sym sym-svg">{{{svg}}}</span>{{/if}}
+{{/inline}}
+
+{{#*inline "pagehead"}}
+<header class="sheet-header">
+  <div class="header-text">
+    <h1 class="sheet-title">{{heading}}</h1>
+    {{#if sub}}<p class="sheet-subtitle">{{sub}}</p>{{/if}}
+  </div>
+  <img class="header-logo" src="resources/logo.svg" alt="Miragon" />
+</header>
+{{/inline}}
+
+{{#*inline "pagefoot"}}
+<footer class="sheet-footer">
+  <span class="footer-brand">Miragon GmbH</span>
+  {{#if note}}<span class="footer-note">{{note}}</span>{{/if}}
+</footer>
+{{/inline}}
+
+{{#*inline "card"}}
+<section class="card{{#if core}} card-core{{/if}}">
+  <h2 class="card-title">{{#if num}}<span class="num num-sm">{{num}}</span>{{/if}}{{title}}</h2>
+  {{#if note}}<p class="card-note">{{note}}</p>{{/if}}
+
+  {{! Dreifach-Stash: die Vorlage markiert im Fließtext die Wendungen, aus denen
+      im Modell Elemente werden. }}
+  {{#if prose}}<p class="prose">{{{prose}}}</p>{{/if}}
+
+  {{#if items}}
+  <ul class="items {{#if compact}}items-compact{{/if}}">
+    {{#each items}}
+    <li class="item">
+      {{> symbol}}
+      <div class="item-body">
+        <span class="item-label">{{label}}</span>
+        {{#if text}}<span class="item-text">{{text}}</span>{{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if rules}}
+  <ul class="rules">
+    {{#each rules}}
+    <li class="rule"><span class="rule-lead">{{lead}}</span> {{text}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if figure}}
+  <div class="figure{{#if figure.hero}} figure--hero{{/if}}">{{{figure.svg}}}</div>
+  {{#if figure.caption}}
+  {{! A reading sentence, not a word list: the caption teaches reading direction
+      and the exception path at the same time. }}
+  <p class="figure-caption">
+    <span class="caption-lead">{{figure.caption.lead}}</span> {{figure.caption.text}}
+  </p>
+  {{/if}}
+  {{/if}}
+
+  {{#if table}}
+  <table class="mini-table">
+    <thead>
+      <tr>{{#each table.columns}}<th>{{this}}</th>{{/each}}</tr>
+    </thead>
+    <tbody>
+      {{#each table.rows}}
+      <tr>{{#each this}}<td>{{this}}</td>{{/each}}</tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if cases}}
+  <ul class="cases">
+    {{#each cases}}
+    <li class="case">
+      <span class="case-name">{{name}}</span>
+      <p class="case-text">{{text}}</p>
+      <div class="case-figs">
+        <div class="fig"><span class="badge badge-bad">✗</span><span class="fig-svg">{{{bad}}}</span></div>
+        <div class="fig"><span class="badge badge-good">✓</span><span class="fig-svg">{{{good}}}</span></div>
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>
+{{/inline}}
+
+{{! ── Bauplan: numbered build steps with an acceptance criterion each.
+     The number is data, not a CSS counter — it must match the vocabulary
+     group headings across two separate cards. }}
+{{#*inline "plan"}}
+<section class="card card-plan">
+  <header class="plan-head">
+    <p class="plan-kicker">{{kicker}}</p>
+    <h2 class="plan-title">{{title}}</h2>
+  </header>
+  <ol class="steps">
+    {{#each steps}}
+    <li class="step">
+      <span class="num">{{num}}</span>
+      <span class="step-body">
+        <span class="step-line"><span class="step-lead">{{lead}}</span> {{text}}</span>
+        {{#if done}}<span class="step-done">{{done}}</span>{{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ol>
+  {{#if foot}}<p class="plan-foot">{{foot}}</p>{{/if}}
+</section>
+{{/inline}}
+
+{{! ── Vokabular: the four base shapes on a tinted strip, then four numbered
+     groups in a 4-column grid. Group headings span the full row via
+     grid-column, so no sibling selector is involved. }}
+{{#*inline "vocab"}}
+<section class="card card-vocab">
+  <h2 class="card-title">{{title}}</h2>
+  {{#with forms}}
+  <div class="forms">
+    <p class="forms-head">{{head}}</p>
+    <ul class="forms-row">
+      {{#each items}}
+      <li class="item">
+        {{> symbol}}
+        <div class="item-body">
+          <span class="item-label">{{label}}</span>
+          <span class="item-text">{{text}}</span>
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/with}}
+  <div class="vocab-grid">
+    {{#each groups}}
+    <p class="vocab-head"><span class="num num-sm">{{num}}</span>{{title}}</p>
+    {{#each items}}
+    <div class="item">
+      {{> symbol}}
+      <div class="item-body">
+        <span class="item-label">{{label}}</span>
+        {{#if text}}<span class="item-text">{{text}}</span>{{/if}}
+      </div>
+    </div>
+    {{/each}}
+    {{/each}}
+  </div>
+</section>
+{{/inline}}
+
+{{! ── Register statt Lektion: vertical chips, muted, no explanatory text.
+     The different visual grammar IS the message "look it up later". }}
+{{#*inline "glyphstrip"}}
+<section class="card card-more">
+  <p class="more-title">{{title}}<span class="more-note">{{note}}</span></p>
+  <div class="more-row">
+    {{#each groups}}
+    <div class="glyph-group">
+      <p class="group-head">{{title}}<span class="group-hint"> · {{hint}}</span></p>
+      <div class="glyphs">
+        {{#each glyphs}}
+        <span class="glyph">
+          <span class="sym bpmn-icon-{{icon}}"></span>
+          <span class="glyph-label">{{label}}</span>
+        </span>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+</section>
+{{/inline}}
+
+{{! ========================= PAGE 1 =========================
+     Built for someone modelling for the first time. Three bands:
+       1  worked example (anchor) ‖ how to build one in five steps
+       2  the vocabulary you actually need ‖ the five rules · naming
+       3  everything else, as a register — deliberately quieter
+     The step numbers in band 1 map to the group numbers in band 2. }}
+<div class="sheet-page">
+  {{> pagehead heading=title sub=subtitle}}
+
+  <div class="sheet sheet-1">
+
+    <div class="band band-1">
+      {{> card page1.example}}
+      <div class="col col-plan">
+        {{> plan page1.plan}}
+        {{> card page1.extract}}
+      </div>
+    </div>
+
+    <div class="band band-2">
+      {{> vocab page1.vocab}}
+      <div class="col col-side">{{#each page1.side}}{{> card}}{{/each}}</div>
+    </div>
+
+
+  </div>
+
+  {{> pagefoot note=footer}}
+</div>
+{{! ========================= PAGE 2 ========================= }}
+<div class="sheet-page page-break">
+  {{> pagehead heading=page2.heading sub=page2.subtitle}}
+
+  <div class="sheet sheet-2">
+
+    <div class="col">
+    {{#with page2.eventMatrix}}
+    <section class="card card-matrix">
+      <h2 class="card-title">{{title}}</h2>
+      {{#if note}}<p class="card-note">{{note}}</p>{{/if}}
+      <table class="matrix matrix-wide">
+        <thead>
+          <tr class="matrix-groups">
+            <th class="matrix-corner"></th>
+            {{#each columnGroups}}
+            <th class="matrix-group" colspan="{{span}}">{{label}}</th>
+            {{/each}}
+          </tr>
+          <tr class="matrix-cols">
+            <th class="matrix-corner"></th>
+            {{#each columns}}
+            <th class="matrix-col">{{this}}</th>
+            {{/each}}
+          </tr>
+        </thead>
+        <tbody>
+          {{#each rows}}
+          <tr>
+            <th class="matrix-row-label">
+              <span class="row-name">{{label}}</span>
+              {{#if text}}<span class="row-text">{{text}}</span>{{/if}}
+            </th>
+            {{#each cells}}
+            <td class="matrix-cell">{{#if this}}<span class="sym bpmn-icon-{{this}}"></span>{{/if}}</td>
+            {{/each}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+    {{/with}}
+    {{#each page2.below}}{{> card}}{{/each}}
+    {{#if page2.more}}{{> glyphstrip page2.more}}{{/if}}
+    </div>
+
+    <div class="col">{{#each page2.side}}{{> card}}{{/each}}</div>
+
+  </div>
+
+  {{> pagefoot note=footer}}
+</div>

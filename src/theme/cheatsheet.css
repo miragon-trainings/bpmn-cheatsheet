@@ -1,0 +1,855 @@
+/* =============================================
+   Miragon PDF Theme — Cheat Sheet (two-pager)
+   ============================================= */
+
+/* A4 landscape reference sheet, duplex-printed onto one physical sheet.
+   No cover, no running header: every millimetre is content. Shared @font-face
+   + brand tokens come from base/, the BPMN symbol font from base/bpmn-icons.css. */
+:root {
+  --blue-1: var(--bg1);
+  --blue-2: var(--bg2);
+  --blue-solid: var(--bg-solid);
+  --accent: var(--text-accent);
+  --text-dark: #0F172A;
+  --text-mid: #374151;
+  --text-muted: #6B7280;
+  --border: #D3D8E0;
+  --border-soft: #E8EBF0;
+  --card-bg: #FFFFFF;
+  --zebra: #F5F7FA;
+  --bad: #DC2626;
+  --good: #059669;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 7mm 8mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Barlow Semi Condensed", Arial, sans-serif;
+  font-size: 6.9pt;
+  color: var(--text-dark);
+  line-height: 1.36;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+
+/* Fixed-height page shells keep each footer at the bottom and make the break
+   land exactly between the two sections. 297×210mm minus @page margins. */
+.sheet-page {
+  height: 196mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-break {
+  break-before: page;
+}
+
+/* =============================================
+   HEADER / FOOTER
+   ============================================= */
+
+.sheet-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.2pt solid var(--blue-solid);
+  padding-bottom: 1.4mm;
+  margin-bottom: 2.4mm;
+  flex-shrink: 0;
+}
+
+.sheet-title {
+  font-size: 15pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-solid);
+  letter-spacing: -0.01em;
+}
+
+.sheet-subtitle {
+  font-size: 7.4pt;
+  color: var(--text-mid);
+  margin-top: 0.6mm;
+}
+
+.header-logo {
+  height: 7mm;
+  width: auto;
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 0.5pt solid var(--border);
+  margin-top: auto;
+  padding-top: 1mm;
+  font-size: 5.6pt;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.footer-brand {
+  color: var(--blue-solid);
+  font-weight: 600;
+}
+
+/* =============================================
+   PAGE GRIDS
+   ============================================= */
+
+.sheet {
+  display: grid;
+  gap: 3.4mm;
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* Page 2 — matrix at full comfortable width, semantics + pitfalls beside it. */
+.sheet-2 {
+  grid-template-columns: 1fr 82mm;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4mm;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Cards absorb the column leftover height in equal shares. Distributing the
+   slack inside the cards keeps the gutters uniform — space-between would pool
+   it into a few conspicuous voids instead. */
+.col > * {
+  flex: 1 0 auto;
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+
+.card {
+  border: 0.5pt solid var(--border);
+  border-radius: 2.4mm;
+  background: var(--card-bg);
+  padding: 1.9mm 2.1mm 2.1mm;
+  break-inside: avoid;
+}
+
+.card-title {
+  font-size: 9.1pt;
+  font-weight: 700;
+  color: var(--blue-solid);
+  line-height: 1.1;
+  padding-bottom: 1mm;
+  margin-bottom: 1.5mm;
+  border-bottom: 0.5pt solid var(--border-soft);
+}
+
+.card-note {
+  font-size: 6.2pt;
+  color: var(--text-muted);
+  margin-top: -0.7mm;
+  margin-bottom: 1.5mm;
+  line-height: 1.3;
+}
+
+/* =============================================
+   ITEM LISTS
+   ============================================= */
+
+.items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15mm;
+}
+
+/* Icon + label only — two per row. */
+.items-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1mm 2mm;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.7mm;
+}
+
+.sym {
+  flex-shrink: 0;
+  width: 5.8mm;
+  font-size: 13.5pt;
+  line-height: 1;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.sym-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.2mm;
+}
+
+.sym-svg svg {
+  width: 5.8mm;
+  height: auto;
+  overflow: visible;
+}
+
+.item-body {
+  min-width: 0;
+  padding-top: 0.3mm;
+}
+
+.item-label {
+  display: block;
+  font-weight: 600;
+  font-size: 6.9pt;
+  line-height: 1.25;
+  color: var(--text-dark);
+}
+
+.item-text {
+  display: block;
+  font-size: 6.3pt;
+  line-height: 1.32;
+  color: var(--text-mid);
+  margin-top: 0.2mm;
+}
+
+/* =============================================
+   RULE LIST (text-only card)
+   ============================================= */
+
+.rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9mm;
+}
+
+.rule {
+  position: relative;
+  padding-left: 2.5mm;
+  font-size: 6.3pt;
+  line-height: 1.32;
+  color: var(--text-mid);
+}
+
+.rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.2mm;
+  width: 1.1mm;
+  height: 1.1mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rule-lead {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* =============================================
+   MINI TABLE (gateway semantics)
+   ============================================= */
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mini-table th {
+  font-size: 6.2pt;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--blue-solid);
+  text-align: left;
+  padding: 0.8mm 1.2mm;
+  border: 0.5pt solid #FFFFFF;
+}
+
+.mini-table td {
+  font-size: 6.3pt;
+  line-height: 1.28;
+  color: var(--text-mid);
+  vertical-align: top;
+  padding: 0.9mm 1.2mm;
+  border-bottom: 0.5pt solid var(--border-soft);
+}
+
+.mini-table td:first-child {
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.mini-table tr:nth-child(even) td {
+  background: var(--zebra);
+}
+
+/* =============================================
+   PITFALL CASES (wrong / right pairs)
+   ============================================= */
+
+.cases {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.case-name {
+  display: block;
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.case-text {
+  font-size: 6.3pt;
+  line-height: 1.3;
+  color: var(--text-mid);
+  margin-bottom: 1.2mm;
+}
+
+.case-figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15mm;
+}
+
+.fig {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  border: 0.5pt solid var(--border-soft);
+  border-radius: 1mm;
+  background: var(--zebra);
+  padding: 1mm 1.2mm;
+}
+
+.fig-svg {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.fig-svg svg {
+  width: 100%;
+  height: auto;
+  color: var(--text-dark);
+}
+
+.badge {
+  flex-shrink: 0;
+  font-size: 7.5pt;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge-bad {
+  color: var(--bad);
+}
+
+.badge-good {
+  color: var(--good);
+}
+
+/* =============================================
+   EVENT MATRIX
+   ============================================= */
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.matrix-corner {
+  border: none;
+}
+
+/* Column-group band (Start · Zwischen · Ende). */
+.matrix-group {
+  font-size: 6.8pt;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--blue-solid);
+  text-align: center;
+  padding: 0.7mm 0;
+  border: 0.5pt solid #FFFFFF;
+  border-bottom: none;
+}
+
+.matrix tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+
+.matrix-row-label {
+  text-align: left;
+  vertical-align: middle;
+  padding: 0.6mm 1.6mm 0.6mm 0.6mm;
+  border-bottom: 0.5pt solid var(--border-soft);
+}
+
+.row-name {
+  display: block;
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+
+.row-text {
+  display: block;
+  font-size: 6.1pt;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.matrix-cell {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.5mm 0;
+  border-bottom: 0.5pt solid var(--border-soft);
+  border-left: 0.5pt solid var(--border-soft);
+}
+
+/* Full-page variant: horizontal column captions, room to breathe. */
+.matrix-wide .matrix-corner {
+  width: 52mm;
+}
+
+.matrix-wide .matrix-col {
+  vertical-align: bottom;
+  padding: 1.1mm 0.8mm;
+  font-size: 6.2pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-mid);
+  text-align: center;
+  border-bottom: 0.5pt solid var(--border);
+}
+
+.matrix-wide .matrix-cell .sym {
+  width: auto;
+  font-size: 17pt;
+  color: var(--text-dark);
+}
+
+.matrix-wide .matrix-row-label {
+  padding-top: 1.4mm;
+  padding-bottom: 1.4mm;
+}
+
+/* The worked example is the page core — a heavier border and a tinted head
+   set it apart from the element catalogues arranged around it. */
+.card-core {
+  border: 1pt solid var(--blue-solid);
+}
+
+.card-core .card-title {
+  border-bottom-color: var(--blue-solid);
+}
+
+/* =============================================
+   PAGE 1 — Aufbau für Erstmodellierer
+   =============================================
+   Three bands. Band 1 anchors with the worked example, band 2 carries the
+   vocabulary you actually need, band 3 is the register of everything else.
+   Placed AFTER the base .card rules so the cascade resolves correctly —
+   .card-plan / .card-vocab / .card-more share .card's specificity (0,1,0). */
+
+.sheet-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2mm;
+}
+
+.band {
+  display: flex;
+  gap: 3.2mm;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.band-1 { flex: 0 0 auto; }
+.band-2 { flex: 1 1 auto; min-height: 0; }
+.band-3 { flex: 0 0 auto; }
+
+/* One continuous vertical edge at x = 176.4mm through bands 1 and 2. */
+.band-1 > .card:first-child,
+.band-2 > .card:first-child { flex: 0 0 176.4mm; min-width: 0; }
+.band-1 > .col-plan,
+.band-2 > .col-side { flex: 0 0 101.4mm; min-width: 0; }
+.band-3 > .card { flex: 1 1 auto; }
+
+.col-side,
+.col-plan { display: flex; flex-direction: column; gap: 3.2mm; }
+.col-side > * { flex: 1 0 auto; }
+.col-plan > .card-plan { flex: 1 1 auto; }
+.col-plan > .card { flex: 0 0 auto; }
+
+/* The source text the model was read out of. Marked phrases are the ones that
+   became elements — the mapping list underneath names the rule behind each. */
+.prose {
+  font-size: 6.4pt;
+  line-height: 1.42;
+  color: var(--text-mid);
+  margin-bottom: 1.5mm;
+  padding-bottom: 1.3mm;
+  border-bottom: 0.5pt solid var(--border-soft);
+}
+
+.prose b {
+  font-weight: 700;
+  color: var(--blue-solid);
+}
+
+/* ── Number badges (brand pattern from checklist.css) ───────────────────── */
+
+.num {
+  flex-shrink: 0;
+  width: 4.2mm;
+  height: 4.2mm;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+  color: #FFFFFF;
+  font-size: 6.6pt;
+  font-weight: 700;
+  line-height: 4.2mm;
+  text-align: center;
+}
+
+.num-sm {
+  display: inline-block;
+  width: 3.5mm;
+  height: 3.5mm;
+  font-size: 5.8pt;
+  line-height: 3.5mm;
+  margin-right: 1.3mm;
+  vertical-align: 0.2mm;
+}
+
+/* ── Zone 1 · Beispielprozess ───────────────────────────────────────────── */
+
+.figure--hero {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.figure--hero svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-caption {
+  margin-top: 1.5mm;
+  font-size: 6.1pt;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.caption-lead {
+  font-weight: 700;
+  color: var(--text-mid);
+}
+
+.caption-lead::after { content: ":"; }
+
+/* ── Zone 2 · Bauplan ───────────────────────────────────────────────────── */
+
+.card-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 0 2.1mm 2.1mm;
+}
+
+/* The page's only solid blue area — 9.3 cm², well under the previous 15.6. */
+.plan-head {
+  margin: 0 -2.1mm 1.5mm;
+  padding: 1.4mm 2.1mm 1.5mm;
+  background: var(--blue-solid);
+  border-radius: 2.4mm 2.4mm 0 0;
+}
+
+.plan-kicker {
+  font-size: 6.2pt;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.5pt;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding-left: 2.2mm;
+  position: relative;
+}
+
+/* The single green element on the page — a wedge, never text: #00E676 on
+   white reads 1.67:1 and vanishes in greyscale duplex. */
+.plan-kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2mm;
+  width: 0.8mm;
+  height: 2.1mm;
+  background: var(--accent);
+}
+
+.plan-title {
+  font-size: 9.6pt;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-top: 0.8mm;
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  flex: 1 1 auto;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6mm;
+}
+
+.step-body { min-width: 0; }
+
+.step-line {
+  display: block;
+  font-size: 6.4pt;
+  line-height: 1.3;
+  color: var(--text-mid);
+}
+
+.step-lead {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.step-done {
+  display: block;
+  font-size: 6pt;
+  line-height: 1.3;
+  color: var(--text-muted);
+  margin-top: 0.3mm;
+}
+
+.plan-foot {
+  font-size: 5.9pt;
+  line-height: 1.3;
+  color: var(--text-muted);
+  margin-top: 1.6mm;
+  padding-top: 1.2mm;
+  border-top: 0.5pt solid var(--border-soft);
+}
+
+/* ── Zone 3 · Vokabular ─────────────────────────────────────────────────── */
+
+.card-vocab {
+  display: flex;
+  flex-direction: column;
+}
+
+.forms {
+  background: var(--zebra);
+  border-radius: 1.6mm;
+  padding: 1.1mm 1.8mm 1.2mm;
+  margin-bottom: 1.6mm;
+}
+
+.forms-head {
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: var(--blue-solid);
+  line-height: 1.2;
+  margin-bottom: 1.2mm;
+}
+
+.forms-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.5mm;
+}
+
+.forms .item-label { font-size: 7.4pt; }
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2mm 3.2mm;
+  align-content: space-between;
+  flex: 1 1 auto;
+}
+
+/* Full-row heading without any sibling selector — Paged.js safe. */
+.vocab-head {
+  grid-column: 1 / -1;
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: var(--blue-solid);
+  line-height: 1.2;
+}
+
+.vocab-grid .item-text { font-size: 5.8pt; line-height: 1.2; }
+
+/* ── Zone 6 · Es gibt noch mehr ─────────────────────────────────────────── */
+
+/* "Later, not now" is carried by four aligned signals — size, ink, text
+   density and ground — none of them colour coding, so it survives greyscale. */
+.card-more {
+  background: var(--zebra);
+  border: 0;
+  border-top: 0.5pt solid var(--border);
+  border-radius: 2.4mm;
+  padding: 1.5mm 2.1mm 1.6mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.more-title {
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: var(--blue-2);
+  line-height: 1.1;
+  margin-bottom: 1.4mm;
+}
+
+.more-note {
+  font-size: 6.2pt;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 2mm;
+}
+
+.more-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3mm;
+  flex: 1 1 auto;
+}
+
+.group-head {
+  font-size: 6.4pt;
+  font-weight: 700;
+  color: var(--blue-solid);
+  line-height: 1.2;
+  margin-bottom: 1.1mm;
+}
+
+.group-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.glyphs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1mm;
+}
+
+.glyph {
+  display: block;
+  text-align: center;
+  min-width: 0;
+}
+
+.glyph-label {
+  display: block;
+  font-size: 5.6pt;
+  line-height: 1.15;
+  color: var(--text-muted);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* ── Symbolgrößen: normalised on measured ink extent ────────────────────── */
+
+/* Every bpmn glyph has an advance width of exactly 1em, but the ink spans
+   0.50–0.96em. Without normalising, `task` renders 9% smaller than
+   `user-task` beside it. Scale factors are measured, not guessed. */
+.sheet-1 .sym {
+  --sym-size: 13.5pt;
+  --sym-scale: 1;
+  font-size: calc(var(--sym-size) * var(--sym-scale));
+  width: 6.4mm;
+}
+
+/* 0.960em — task rectangle carrying a type marker */
+.sheet-1 .bpmn-icon-user-task,
+.sheet-1 .bpmn-icon-service-task,
+.sheet-1 .bpmn-icon-manual-task,
+.sheet-1 .bpmn-icon-script-task,
+.sheet-1 .bpmn-icon-send-task,
+.sheet-1 .bpmn-icon-receive-task,
+.sheet-1 .bpmn-icon-business-rule-task,
+.sheet-1 .bpmn-icon-call-activity { --sym-scale: .94; }
+
+/* 0.878em — bare task rectangle */
+.sheet-1 .bpmn-icon-task,
+.sheet-1 .bpmn-icon-subprocess-collapsed,
+.sheet-1 .bpmn-icon-subprocess-expanded,
+.sheet-1 .bpmn-icon-transaction,
+.sheet-1 .bpmn-icon-event-subprocess-collapsed { --sym-scale: 1.03; }
+
+/* 0.77–0.79em — flat shapes */
+.sheet-1 .bpmn-icon-connection,
+.sheet-1 .bpmn-icon-default-flow,
+.sheet-1 .bpmn-icon-conditional-flow,
+.sheet-1 .bpmn-icon-data-object,
+.sheet-1 .bpmn-icon-data-input,
+.sheet-1 .bpmn-icon-data-output,
+.sheet-1 .bpmn-icon-group { --sym-scale: 1.15; }
+
+/* 0.68em */
+.sheet-1 .bpmn-icon-data-store,
+.sheet-1 .bpmn-icon-loop-marker { --sym-scale: 1.33; }
+
+/* 0.60em — multi-instance markers */
+.sheet-1 .bpmn-icon-parallel-mi-marker,
+.sheet-1 .bpmn-icon-sequential-mi-marker { --sym-scale: 1.50; }
+
+.sheet-1 .forms .sym { --sym-size: 18pt; width: 8mm; }
+
+.sheet-1 .glyph .sym {
+  --sym-size: 12pt;
+  width: auto;
+  display: block;
+  margin-bottom: 0.5mm;
+  color: var(--text-muted);
+}
+
+.sheet-1 .sym-svg { height: auto; }
+.sheet-1 .sym-svg svg { width: 6.4mm; }
+
+/* Blue, not the green accent: #00E676 on white is 1.67:1 and dies in
+   greyscale. Page 2 carries no rules block, so this is page-1-only in effect. */
+.rule::before { background: var(--blue-solid); }
