@@ -1,31 +1,25 @@
-/* Barlow Semi Condensed — SIL Open Font License 1.1 (see resources/barlow-LICENSE.txt).
-   Bundled in theme/resources and copied next to the rendered HTML, so the
-   relative url() resolves against the out/ directory.
+/* Geist — Miragon house font (Vercel), SIL Open Font License 1.1
+   (see resources/geist-LICENSE.txt). Bundled in theme/resources and copied
+   next to the rendered HTML, so the relative url() resolves against out/.
 
-   Chosen by measurement, not taste: German copy sets 1.6% wider than in the
-   original Calibre, so the millimetre-tuned layout survives the swap. The next
-   open alternatives were 9–26% wider and would have broken it. */
+   Geist replaces the earlier Barlow Semi Condensed stand-in. It sets wider than
+   a semi-condensed face, so the sheet was re-tuned (base size, tracking and a
+   few paddings) to keep both pages on one A4 each. */
 @font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("resources/barlow-semi-condensed-latin-400-normal.woff2") format("woff2");
+    font-family: "Geist";
+    src: url("resources/geist-400-normal.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("resources/barlow-semi-condensed-latin-400-italic.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
-}
-@font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("resources/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");
+    font-family: "Geist";
+    src: url("resources/geist-600-normal.woff2") format("woff2");
     font-weight: 600;
     font-style: normal;
 }
 @font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("resources/barlow-semi-condensed-latin-700-normal.woff2") format("woff2");
+    font-family: "Geist";
+    src: url("resources/geist-700-normal.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
 }

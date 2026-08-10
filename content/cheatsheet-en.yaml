@@ -151,7 +151,7 @@ page1:
         - lead: "Event: noun + participle."
           text: "'Request received', the state, not the activity."
         - lead: "Pool: who, not what."
-          text: "'HR Department', 'SAP', never the process name."
+          text: "'HR Department', 'SAP', or the process name."
         - lead: "One task = one result."
           text: "One person, one sitting, one result."
 

@@ -11,7 +11,7 @@ import { ROOT, THEME_RESOURCES } from "./paths.ts";
 
 const VIEWER = path.join(ROOT, "node_modules/bpmn-js/dist/bpmn-viewer.production.min.js");
 
-const FONT = "Barlow Semi Condensed";
+const FONT = "Geist";
 const BRAND_INK = "#1D1D1D";
 
 function brandify(svg: string): string {
@@ -36,8 +36,8 @@ function brandify(svg: string): string {
 // then restyled, words break mid-syllable. So the font is embedded first.
 function fontFaceCss(): string {
     const faces: Array<[string, number]> = [
-        ["barlow-semi-condensed-latin-400-normal.woff2", 400],
-        ["barlow-semi-condensed-latin-600-normal.woff2", 600],
+        ["geist-400-normal.woff2", 400],
+        ["geist-600-normal.woff2", 600],
     ];
     return faces
         .map(([file, weight]) => {

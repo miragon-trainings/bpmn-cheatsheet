@@ -151,7 +151,7 @@ page1:
         - lead: "Ereignis: Substantiv + Partizip."
           text: "„Antrag eingegangen“, der Zustand, nicht die Tätigkeit."
         - lead: "Pool: wer, nicht was."
-          text: "„Personalabteilung“, „SAP“, nie der Prozessname."
+          text: "„Personalabteilung“, „SAP“, oder der Prozessname."
         - lead: "Eine Aufgabe = ein Ergebnis."
           text: "Eine Person, ein Termin, ein Ergebnis."
 

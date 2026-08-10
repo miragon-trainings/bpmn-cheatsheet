@@ -33,8 +33,8 @@
 }
 
 body {
-  font-family: "Barlow Semi Condensed", Arial, sans-serif;
-  font-size: 6.9pt;
+  font-family: "Geist", Arial, sans-serif;
+  font-size: 6.42pt;
   color: var(--text-dark);
   line-height: 1.36;
   font-variant-ligatures: none;
@@ -68,7 +68,7 @@ body {
 }
 
 .sheet-title {
-  font-size: 15pt;
+  font-size: 13.95pt;
   font-weight: 700;
   line-height: 1;
   color: var(--blue-solid);
@@ -76,7 +76,7 @@ body {
 }
 
 .sheet-subtitle {
-  font-size: 7.4pt;
+  font-size: 6.88pt;
   color: var(--text-mid);
   margin-top: 0.6mm;
 }
@@ -93,7 +93,7 @@ body {
   border-top: 0.5pt solid var(--border);
   margin-top: auto;
   padding-top: 1mm;
-  font-size: 5.6pt;
+  font-size: 5.21pt;
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -148,7 +148,7 @@ body {
 }
 
 .card-title {
-  font-size: 9.1pt;
+  font-size: 8.46pt;
   font-weight: 700;
   color: var(--blue-solid);
   line-height: 1.1;
@@ -158,7 +158,7 @@ body {
 }
 
 .card-note {
-  font-size: 6.2pt;
+  font-size: 5.77pt;
   color: var(--text-muted);
   margin-top: -0.7mm;
   margin-bottom: 1.5mm;
@@ -192,7 +192,7 @@ body {
 .sym {
   flex-shrink: 0;
   width: 5.8mm;
-  font-size: 13.5pt;
+  font-size: 12.56pt;
   line-height: 1;
   color: var(--text-dark);
   text-align: center;
@@ -219,14 +219,14 @@ body {
 .item-label {
   display: block;
   font-weight: 600;
-  font-size: 6.9pt;
+  font-size: 6.42pt;
   line-height: 1.25;
   color: var(--text-dark);
 }
 
 .item-text {
   display: block;
-  font-size: 6.3pt;
+  font-size: 5.86pt;
   line-height: 1.32;
   color: var(--text-mid);
   margin-top: 0.2mm;
@@ -246,7 +246,7 @@ body {
 .rule {
   position: relative;
   padding-left: 2.5mm;
-  font-size: 6.3pt;
+  font-size: 5.86pt;
   line-height: 1.32;
   color: var(--text-mid);
 }
@@ -277,7 +277,7 @@ body {
 }
 
 .mini-table th {
-  font-size: 6.2pt;
+  font-size: 5.77pt;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--blue-solid);
@@ -287,7 +287,7 @@ body {
 }
 
 .mini-table td {
-  font-size: 6.3pt;
+  font-size: 5.86pt;
   line-height: 1.28;
   color: var(--text-mid);
   vertical-align: top;
@@ -318,13 +318,13 @@ body {
 
 .case-name {
   display: block;
-  font-size: 7pt;
+  font-size: 6.51pt;
   font-weight: 700;
   color: var(--text-dark);
 }
 
 .case-text {
-  font-size: 6.3pt;
+  font-size: 5.86pt;
   line-height: 1.3;
   color: var(--text-mid);
   margin-bottom: 1.2mm;
@@ -360,7 +360,7 @@ body {
 
 .badge {
   flex-shrink: 0;
-  font-size: 7.5pt;
+  font-size: 6.98pt;
   font-weight: 700;
   line-height: 1;
 }
@@ -389,7 +389,7 @@ body {
 
 /* Column-group band (Start · Zwischen · Ende). */
 .matrix-group {
-  font-size: 6.8pt;
+  font-size: 6.32pt;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--blue-solid);
@@ -412,7 +412,7 @@ body {
 
 .row-name {
   display: block;
-  font-size: 7pt;
+  font-size: 6.51pt;
   font-weight: 700;
   line-height: 1.15;
   color: var(--text-dark);
@@ -420,7 +420,7 @@ body {
 
 .row-text {
   display: block;
-  font-size: 6.1pt;
+  font-size: 5.67pt;
   font-weight: 400;
   line-height: 1.25;
   color: var(--text-muted);
@@ -442,7 +442,7 @@ body {
 .matrix-wide .matrix-col {
   vertical-align: bottom;
   padding: 1.1mm 0.8mm;
-  font-size: 6.2pt;
+  font-size: 5.77pt;
   font-weight: 600;
   line-height: 1.2;
   color: var(--text-mid);
@@ -452,7 +452,7 @@ body {
 
 .matrix-wide .matrix-cell .sym {
   width: auto;
-  font-size: 17pt;
+  font-size: 15.81pt;
   color: var(--text-dark);
 }
 
@@ -512,7 +512,7 @@ body {
 /* The source text the model was read out of. Marked phrases are the ones that
    became elements — the mapping list underneath names the rule behind each. */
 .prose {
-  font-size: 6.4pt;
+  font-size: 5.95pt;
   line-height: 1.42;
   color: var(--text-mid);
   margin-bottom: 1.5mm;
@@ -534,7 +534,7 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
   color: #FFFFFF;
-  font-size: 6.6pt;
+  font-size: 6.14pt;
   font-weight: 700;
   line-height: 4.2mm;
   text-align: center;
@@ -544,7 +544,7 @@ body {
   display: inline-block;
   width: 3.5mm;
   height: 3.5mm;
-  font-size: 5.8pt;
+  font-size: 5.39pt;
   line-height: 3.5mm;
   margin-right: 1.3mm;
   vertical-align: 0.2mm;
@@ -567,7 +567,7 @@ body {
 
 .figure-caption {
   margin-top: 1.5mm;
-  font-size: 6.1pt;
+  font-size: 5.67pt;
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -596,7 +596,7 @@ body {
 }
 
 .plan-kicker {
-  font-size: 6.2pt;
+  font-size: 5.77pt;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.5pt;
@@ -619,7 +619,7 @@ body {
 }
 
 .plan-title {
-  font-size: 9.6pt;
+  font-size: 8.93pt;
   font-weight: 700;
   line-height: 1.1;
   color: #FFFFFF;
@@ -644,7 +644,7 @@ body {
 
 .step-line {
   display: block;
-  font-size: 6.4pt;
+  font-size: 5.95pt;
   line-height: 1.3;
   color: var(--text-mid);
 }
@@ -656,14 +656,14 @@ body {
 
 .step-done {
   display: block;
-  font-size: 6pt;
+  font-size: 5.58pt;
   line-height: 1.3;
   color: var(--text-muted);
   margin-top: 0.3mm;
 }
 
 .plan-foot {
-  font-size: 5.9pt;
+  font-size: 5.49pt;
   line-height: 1.3;
   color: var(--text-muted);
   margin-top: 1.6mm;
@@ -686,7 +686,7 @@ body {
 }
 
 .forms-head {
-  font-size: 6.6pt;
+  font-size: 6.14pt;
   font-weight: 700;
   color: var(--blue-solid);
   line-height: 1.2;
@@ -700,7 +700,7 @@ body {
   gap: 3.5mm;
 }
 
-.forms .item-label { font-size: 7.4pt; }
+.forms .item-label { font-size: 6.88pt; }
 
 .vocab-grid {
   display: grid;
@@ -713,13 +713,13 @@ body {
 /* Full-row heading without any sibling selector — Paged.js safe. */
 .vocab-head {
   grid-column: 1 / -1;
-  font-size: 6.6pt;
+  font-size: 6.14pt;
   font-weight: 700;
   color: var(--blue-solid);
   line-height: 1.2;
 }
 
-.vocab-grid .item-text { font-size: 5.8pt; line-height: 1.2; }
+.vocab-grid .item-text { font-size: 5.39pt; line-height: 1.2; }
 
 /* ── Zone 6 · Es gibt noch mehr ─────────────────────────────────────────── */
 
@@ -736,7 +736,7 @@ body {
 }
 
 .more-title {
-  font-size: 8.2pt;
+  font-size: 7.63pt;
   font-weight: 700;
   color: var(--blue-2);
   line-height: 1.1;
@@ -744,7 +744,7 @@ body {
 }
 
 .more-note {
-  font-size: 6.2pt;
+  font-size: 5.77pt;
   font-weight: 400;
   color: var(--text-muted);
   margin-left: 2mm;
@@ -758,7 +758,7 @@ body {
 }
 
 .group-head {
-  font-size: 6.4pt;
+  font-size: 5.95pt;
   font-weight: 700;
   color: var(--blue-solid);
   line-height: 1.2;
@@ -784,7 +784,7 @@ body {
 
 .glyph-label {
   display: block;
-  font-size: 5.6pt;
+  font-size: 5.21pt;
   line-height: 1.15;
   color: var(--text-muted);
   hyphens: auto;
@@ -797,7 +797,7 @@ body {
    0.50–0.96em. Without normalising, `task` renders 9% smaller than
    `user-task` beside it. Scale factors are measured, not guessed. */
 .sheet-1 .sym {
-  --sym-size: 13.5pt;
+  --sym-size: 12.56pt;
   --sym-scale: 1;
   font-size: calc(var(--sym-size) * var(--sym-scale));
   width: 6.4mm;
@@ -837,10 +837,10 @@ body {
 .sheet-1 .bpmn-icon-parallel-mi-marker,
 .sheet-1 .bpmn-icon-sequential-mi-marker { --sym-scale: 1.50; }
 
-.sheet-1 .forms .sym { --sym-size: 18pt; width: 8mm; }
+.sheet-1 .forms .sym { --sym-size: 16.74pt; width: 8mm; }
 
 .sheet-1 .glyph .sym {
-  --sym-size: 12pt;
+  --sym-size: 11.16pt;
   width: auto;
   display: block;
   margin-bottom: 0.5mm;

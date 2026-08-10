@@ -81,7 +81,7 @@ Bundled third-party components keep their own licenses:
 
 | Component | License |
 |---|---|
-| [Barlow Semi Condensed](https://github.com/jpt/barlow) (`src/theme/resources/barlow-*.woff2`) | SIL OFL 1.1 ([license text](src/theme/resources/barlow-LICENSE.txt)) |
+| [Geist](https://vercel.com/font) (`src/theme/resources/geist-*.woff2`) | SIL OFL 1.1 ([license text](src/theme/resources/geist-LICENSE.txt)) |
 | [bpmn-font](https://github.com/bpmn-io/bpmn-font) (`src/theme/resources/bpmn.woff2`) | SIL OFL 1.1 ([license text](src/theme/resources/bpmn-font-LICENSE.txt)) |
 | [bpmn-js](https://github.com/bpmn-io/bpmn-js) (dependency) | MIT, with a clause on the bpmn.io watermark |
 | BPMN notation | OMG standard BPMN 2.0.2, free to use |
@@ -94,10 +94,11 @@ Bundled third-party components keep their own licenses:
 > attribution comment (`<!-- created with bpmn-js / http://bpmn.io -->`) in the generated
 > SVG. Confirm this once, legally, before distributing the PDF externally.
 
-The font is deliberately not the Miragon house font. Calibre is commercially licensed and
-can't ship in a public repo. We measured Barlow Semi Condensed as a drop-in replacement:
-German body text sets 1.6% wider than in Calibre, close enough that the millimeter-precise
-layout still holds.
+The font is **Geist** (Vercel), the Miragon house font. It ships under the SIL Open Font
+License, so it lives in `src/theme/resources/` and the build is fully offline. Geist sets
+wider than the earlier semi-condensed stand-in, so the type scale and tracking were re-tuned
+to keep each page on a single A4 — check the *page envelope* (`sheetPage.scrollHeight >
+sheetPage.clientHeight`), not individual cards, after any text change.
 
 ## Want to go deeper?
 
