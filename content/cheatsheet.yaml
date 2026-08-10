@@ -31,8 +31,8 @@ page1:
       # `npm run build` — echtes BPMN, gezeichnet von bpmn-js.
       svgFile: beispielprozess.svg
       caption:
-        lead: So liest du das Bild
-        text: Von außen kommt der Antrag, die Raute teilt nach ja und nein — beide Wege laufen wieder zusammen.
+        lead: Das BPMN-Modell soll aussagen
+        text: Wer macht was, wann und worauf.
 
   # Die Prosa, aus der das Diagramm gelesen wurde. Die markierten Wendungen sind
   # genau die, aus denen Elemente werden — die Liste darunter nennt die Regel.
@@ -268,6 +268,16 @@ page2:
           - { icon: data-input, label: Eingabe }
           - { icon: data-output, label: Ausgabe }
           - { icon: group, label: Gruppe }
+      # Jedes hier ist das Pendant zu etwas, das die Karte schon zeigt:
+      # Empfangen↔Senden, Sequenziell↔Parallel, Bedingt↔Standardfluss,
+      # Kompensations-Marker↔Kompensations-Ereignis (in der Matrix).
+      - title: Die Gegenstücke
+        hint: Pendant zum bereits Gezeigten
+        glyphs:
+          - { icon: receive-task, label: Empfangen }
+          - { icon: sequential-mi-marker, label: Sequenziell }
+          - { icon: conditional-flow, label: Bedingter Fluss }
+          - { icon: compensation-marker, label: Kompensation }
 
   side:
     - title: Gateway-Verhalten

@@ -752,8 +752,8 @@ body {
 
 .more-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3mm;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.4mm;
   flex: 1 1 auto;
 }
 
