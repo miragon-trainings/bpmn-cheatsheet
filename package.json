@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "BPMN 2.0 Cheat Sheet — zweiseitiges Referenzblatt (A4 quer) als PDF, aus YAML und echtem BPMN-XML gebaut.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node src/build.ts"

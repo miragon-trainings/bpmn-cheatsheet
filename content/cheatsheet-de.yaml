@@ -27,9 +27,9 @@ page1:
       hero: true
       # viewBox 860 breit => 1 Einheit = 0,2 mm. Die viewBox-Breite ist die
       # einzige Stellschraube für die Schriftgröße im Bild: 12 Einheiten = 6,8 pt.
-      # Erzeugt aus content/beispielprozess.bpmn durch
+      # Erzeugt aus content/beispielprozess-de.bpmn durch
       # `npm run build` — echtes BPMN, gezeichnet von bpmn-js.
-      svgFile: beispielprozess.svg
+      svgFile: beispielprozess-de.svg
       caption:
         lead: Das BPMN-Modell soll aussagen
         text: Wer macht was, wann und worauf.
@@ -45,7 +45,7 @@ page1:
       <b>sonst begründet er die Absage</b>. Danach <b>teilt er die Entscheidung mit</b>.
     rules:
       - lead: "Was löst aus?"
-        text: "Wird zum Startereignis — hier der eingehende Antrag."
+        text: "Wird zum Startereignis, hier der eingehende Antrag."
       - lead: "Wer tut was?"
         text: "Jedes „X tut Y“ wird zur Aufgabe in der Lane von X."
       - lead: "Wovon hängt es ab?"
@@ -61,7 +61,7 @@ page1:
     steps:
       - num: 1
         lead: "Gerüst bauen."
-        text: "Startereignis, zwei bis fünf Aufgaben, Endereignis — in einer Linie."
+        text: "Startereignis, zwei bis fünf Aufgaben, Endereignis, in einer Linie."
         done: "Fertig, wenn jedes Ergebnis sein eigenes Ende hat."
       - num: 2
         lead: "Benennen."
@@ -69,7 +69,7 @@ page1:
         done: "Fertig, wenn jeder Kasten ohne Rückfrage verständlich ist."
       - num: 3
         lead: "Verzweigungen setzen."
-        text: "Wo sich der Weg teilt, kommt eine Raute — mit einer Frage daran."
+        text: "Wo sich der Weg teilt, kommt ein Gateway, mit einer Frage daran."
         done: "Fertig, wenn jeder Zweig zusammengeführt ist oder eigen endet."
       - num: 4
         lead: "Beteiligte ergänzen."
@@ -77,14 +77,14 @@ page1:
         done: "Fertig, wenn fremde Pools leer sind."
       - num: 5
         lead: "Gegen die Regeln prüfen."
-        text: "Die fünf Regeln rechts von oben nach unten durchgehen."
+        text: "Die vier Regeln rechts von oben nach unten durchgehen."
         done: "Fertig, wenn keine davon verletzt ist."
     foot: Zu jedem Schritt stehen die Symbole links unter derselben Ziffer.
 
   vocab:
     title: Das Vokabular für dein erstes Modell
     forms:
-      head: Die vier Formen — mehr Grundformen hat BPMN nicht
+      head: Die vier Formen. Mehr Grundformen hat BPMN nicht
       items:
         - { icon: start-event-none, label: "Kreis = Ereignis", text: "Etwas passiert." }
         - { icon: task, label: "Rechteck = Aufgabe", text: "Etwas wird getan." }
@@ -108,7 +108,7 @@ page1:
       - num: 3
         title: Wo der Weg sich teilt
         items:
-          - { icon: gateway-xor, label: "Exklusiv (XOR)", text: "Entweder — oder." }
+          - { icon: gateway-xor, label: "Exklusiv (XOR)", text: "Eins von beiden." }
           - { icon: gateway-parallel, label: "Parallel (AND)", text: "Und. Alle Ausgänge zugleich." }
           - { icon: default-flow, label: Standardfluss, text: "Sonst-Zweig mit Querstrich." }
           - { icon: intermediate-event-catch-timer, label: Frist am Rand, text: "Bricht die Aufgabe ab." }
@@ -129,35 +129,33 @@ page1:
 
   side:
     - num: 5
-      title: "Prüfen: die fünf Regeln"
+      title: "Prüfen: die vier Regeln"
       rules:
         - lead: "Ein Eingang, ein Ausgang."
           text: "Genau ein Pfeil aus einer Aufgabe. Zwei sind ein verstecktes AND."
         - lead: "Was sich öffnet, schließt sich gleich."
-          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND — sonst eigenes Ende."
+          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND. Jeder nicht zusammengeführte Zweig bekommt ein eigenes Ende."
         - lead: "Gateways entscheiden nicht."
-          text: "Entschieden wird in der Aufgabe davor — die Raute lenkt nur."
-        - lead: "Warten ist keine Arbeit."
-          text: "„Auf Freigabe warten“ ist ein Zwischenereignis, keine Aufgabe."
+          text: "Entschieden wird in der Aufgabe davor, das Gateway lenkt nur."
         - lead: "Pools sprechen nur über Nachrichten."
           text: "Zwischen Pools nie ein Sequenzfluss, im Pool nie ein Nachrichtenfluss."
     - num: 2
       title: So benennst du
       rules:
         - lead: "Aufgabe: Verb + Objekt."
-          text: "„Antrag prüfen“ — nicht „Prüfung“."
+          text: "„Antrag prüfen“, nicht „Prüfung“."
         - lead: "Gateway: eine Frage."
-          text: "„Genehmigt?“ — jeder Ausgang trägt die Antwort."
+          text: "„Genehmigt?“ Jeder Ausgang trägt die Antwort."
         - lead: "Ereignis: Substantiv + Partizip."
-          text: "„Antrag eingegangen“ — der Zustand, nicht die Tätigkeit."
+          text: "„Antrag eingegangen“, der Zustand, nicht die Tätigkeit."
         - lead: "Pool: wer, nicht was."
-          text: "„Personalabteilung“, „SAP“ — nie der Prozessname."
+          text: "„Personalabteilung“, „SAP“, oder der Prozessname."
         - lead: "Eine Aufgabe = ein Ergebnis."
-          text: "Eine Person, ein Termin, ein Ergebnis."
+          text: "Eine Person, ein Ergebnis."
 
 # ════════════════════ SEITE 2 — Ereignisse & Praxis ════════════════════
 page2:
-  heading: BPMN 2.0 — Ereignisse
+  heading: BPMN 2.0 · Ereignisse
   subtitle: Alle Ereignistypen in ihren zulässigen Ausprägungen, dazu Gateway-Verhalten und typische Fehler
 
   eventMatrix:
@@ -231,53 +229,53 @@ page2:
 
   more:
     title: Es gibt noch mehr
-    note: "Alles hier ist gültiges BPMN. Für dein erstes Modell brauchst du nichts davon — schlag es nach, wenn der Fall wirklich auftritt."
+    note: "Alles hier ist gültiges BPMN. Für dein erstes Modell brauchst du nichts davon. Schlag es nach, wenn der Fall wirklich auftritt."
     groups:
       - title: Wenn etwas dazwischenkommt
         hint: alle 13 Typen auf Seite 2
         glyphs:
-          - { icon: intermediate-event-catch-error, label: Fehler }
-          - { icon: intermediate-event-catch-escalation, label: Eskalation }
-          - { icon: intermediate-event-catch-signal, label: Signal }
-          - { icon: intermediate-event-catch-condition, label: Bedingung }
+          - { icon: intermediate-event-catch-error, label: Feh­ler }
+          - { icon: intermediate-event-catch-escalation, label: Es­ka­la­ti­on }
+          - { icon: intermediate-event-catch-signal, label: Sig­nal }
+          - { icon: intermediate-event-catch-condition, label: Be­din­gung }
       - title: Wer oder was arbeitet
         hint: ändert die Ausführung
         glyphs:
-          - { icon: manual-task, label: Manuell }
+          - { icon: manual-task, label: Ma­nu­ell }
           - { icon: script-task, label: Skript }
-          - { icon: business-rule-task, label: Regel }
-          - { icon: send-task, label: Senden }
+          - { icon: business-rule-task, label: Re­gel }
+          - { icon: send-task, label: Sen­den }
       - title: Wie oft, wie tief
         hint: Wiederholung, Verschachtelung
         glyphs:
-          - { icon: loop-marker, label: Schleife }
-          - { icon: parallel-mi-marker, label: Mehrfach }
-          - { icon: subprocess-expanded, label: Aufgeklappt }
-          - { icon: call-activity, label: Aufruf }
+          - { icon: loop-marker, label: Schlei­fe }
+          - { icon: parallel-mi-marker, label: Mehr­fach }
+          - { icon: subprocess-expanded, label: Auf­ge­klappt }
+          - { icon: call-activity, label: Auf­ruf }
       - title: Weitere Gateways und Enden
         hint: erst nach XOR und AND
         glyphs:
-          - { icon: gateway-or, label: Inklusiv }
-          - { icon: gateway-eventbased, label: Ereignis }
-          - { icon: gateway-complex, label: Komplex }
-          - { icon: end-event-terminate, label: Terminierung }
+          - { icon: gateway-or, label: In­klu­siv }
+          - { icon: gateway-eventbased, label: Er­eig­nis }
+          - { icon: gateway-complex, label: Kom­plex }
+          - { icon: end-event-terminate, label: Ter­mi­nie­rung }
       - title: Daten und Beiwerk
         hint: rund um den Ablauf
         glyphs:
-          - { icon: data-store, label: Speicher }
-          - { icon: data-input, label: Eingabe }
-          - { icon: data-output, label: Ausgabe }
-          - { icon: group, label: Gruppe }
+          - { icon: data-store, label: Spei­cher }
+          - { icon: data-input, label: Ein­ga­be }
+          - { icon: data-output, label: Aus­ga­be }
+          - { icon: group, label: Grup­pe }
       # Jedes hier ist das Pendant zu etwas, das die Karte schon zeigt:
       # Empfangen↔Senden, Sequenziell↔Parallel, Bedingt↔Standardfluss,
       # Kompensations-Marker↔Kompensations-Ereignis (in der Matrix).
       - title: Die Gegenstücke
         hint: Pendant zum bereits Gezeigten
         glyphs:
-          - { icon: receive-task, label: Empfangen }
-          - { icon: sequential-mi-marker, label: Sequenziell }
-          - { icon: conditional-flow, label: Bedingter Fluss }
-          - { icon: compensation-marker, label: Kompensation }
+          - { icon: receive-task, label: Emp­fan­gen }
+          - { icon: sequential-mi-marker, label: Se­quen­zi­ell }
+          - { icon: conditional-flow, label: Be­ding­ter Fluss }
+          - { icon: compensation-marker, label: Kom­pen­sa­ti­on }
 
   side:
     - title: Gateway-Verhalten
@@ -285,7 +283,7 @@ page2:
       table:
         columns: [Gateway, Verzweigen, Zusammenführen]
         rows:
-          - ["Exklusiv (XOR)", "Genau ein Pfad; die Bedingungen müssen sich ausschließen", "Wartet nicht — jeder ankommende Token läuft sofort weiter"]
+          - ["Exklusiv (XOR)", "Genau ein Pfad; die Bedingungen müssen sich ausschließen", "Wartet nicht, jeder ankommende Token läuft sofort weiter"]
           - ["Parallel (AND)", "Alle Pfade gleichzeitig", "Wartet auf alle eingehenden Pfade"]
           - ["Inklusiv (OR)", "Ein oder mehrere Pfade", "Wartet auf alle tatsächlich aktivierten Pfade"]
           - ["Ereignisbasiert", "Das zuerst eintretende Ereignis gewinnt", "Über ein exklusives Gateway zusammenführen"]

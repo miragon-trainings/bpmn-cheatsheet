@@ -1,9 +1,9 @@
 /* Miragon brand tokens — the single source for the colours used on the sheet.
    cheatsheet.css is concatenated AFTER this file and inherits these values. */
 :root {
-    --bg1: rgb(50, 92, 228);
-    --bg2: rgb(28, 60, 159);
-    --bg-solid: #3264C8; /* Pantone 2727 C */
+    --bg1: rgb(51, 93, 229); /* Miragon Blau #335DE5 */
+    --bg2: rgb(28, 60, 159); /* dunklerer Verlauf-Endpunkt */
+    --bg-solid: #335DE5; /* Miragon Blau, Pantone 2725 / 2986 C */
     --bg-content: rgb(249, 247, 247);
     --text: rgb(255, 255, 255);
     --text-accent: #00E676;

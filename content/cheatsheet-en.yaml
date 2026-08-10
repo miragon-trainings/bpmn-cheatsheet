@@ -1,0 +1,364 @@
+# BPMN 2.0 Cheat Sheet — content of the two-page reference sheet (English).
+# Built with: npm run build
+#
+# Two A4-landscape pages, meant for duplex print onto one physical sheet:
+#   page1 — the elements you look up while modelling
+#   page2 — the event matrix at full width, plus gateway semantics and pitfalls
+#
+# `icon` values are bpmn-font glyph names WITHOUT the "bpmn-icon-" prefix.
+# Where the font has no glyph or an imprecise one, `svg` carries an inline
+# symbol instead. Matrix cells are bare glyph names or null (= combination not
+# allowed in BPMN).
+
+title: BPMN 2.0
+subtitle: The essential elements of the Business Process Model and Notation at a glance
+footer: Notation per OMG BPMN 2.0.2 · Symbol font bpmn-font (SIL OFL 1.1)
+
+# ════════════════════ PAGE 1 — for your first own model ════════════════════
+# Layout: example + build plan (band 1) · vocabulary + rules/naming (band 2) ·
+# the "there's more" register (band 3). The step numbers of the build plan are
+# the same as the group numbers in the vocabulary — which is why they live as
+# data in the YAML and not as a CSS counter.
+page1:
+  example:
+    core: true
+    title: "Example: Leave request"
+    figure:
+      hero: true
+      # viewBox 860 wide => 1 unit = 0.2 mm. The viewBox width is the only
+      # lever for the font size in the picture: 12 units = 6.8 pt.
+      # Generated from content/beispielprozess-en.bpmn by
+      # `npm run build` — real BPMN, drawn by bpmn-js.
+      svgFile: beispielprozess-en.svg
+      caption:
+        lead: A BPMN model should tell you
+        text: Who does what, when, and in response to what.
+
+  # The prose the diagram was read out of. The marked phrases are exactly the
+  # ones that turn into elements — the list below names the rule behind each.
+  extract:
+    title: From text to model
+    prose: >-
+      <b>As soon as a leave request comes in</b>, <b>the manager reviews it</b>.
+      <b>If that takes longer than five days</b>, the deadline has passed.
+      <b>If the request is approved</b>, <b>HR Service records the leave</b>,
+      <b>otherwise it explains the rejection</b>. Then <b>it communicates the decision</b>.
+    rules:
+      - lead: "What triggers it?"
+        text: "Becomes the start event, here the incoming request."
+      - lead: "Who does what?"
+        text: "Every 'X does Y' becomes a task in X's lane."
+      - lead: "What does it depend on?"
+        text: "Every 'whether', 'if', 'else' becomes a gateway with a question."
+      - lead: "What comes in between?"
+        text: "Deadlines and exceptions become attached events."
+      - lead: "When is it done?"
+        text: "Every business outcome becomes an end of its own."
+
+  plan:
+    kicker: IN FIVE STEPS
+    title: How to build your first model
+    steps:
+      - num: 1
+        lead: "Build the skeleton."
+        text: "Start event, two to five tasks, end event, in one line."
+        done: "Done when every outcome has an end of its own."
+      - num: 2
+        lead: "Name everything."
+        text: "Tasks as verb + object, events as a state."
+        done: "Done when every box is clear without asking."
+      - num: 3
+        lead: "Add the branches."
+        text: "Where the path splits, place a gateway, with a question on it."
+        done: "Done when every branch is merged or ends on its own."
+      - num: 4
+        lead: "Add the participants."
+        text: "One pool for your organisation, a lane per role inside it."
+        done: "Done when external pools stay empty."
+      - num: 5
+        lead: "Check against the rules."
+        text: "Work through the four rules on the right, top to bottom."
+        done: "Done when none of them is broken."
+    foot: The symbols for each step sit on the left under the same number.
+
+  vocab:
+    title: The vocabulary for your first model
+    forms:
+      head: The four shapes. BPMN has no other basic forms
+      items:
+        - { icon: start-event-none, label: "Circle = event", text: "Something happens." }
+        - { icon: task, label: "Rectangle = task", text: "Something gets done." }
+        - { icon: gateway-none, label: "Diamond = gateway", text: "The path splits." }
+        - { icon: connection, label: "Arrow = sequence flow", text: "What comes next." }
+    groups:
+      - num: 1
+        title: The skeleton
+        items:
+          - { icon: start-event-message, label: "Start: message", text: "A request, email or order." }
+          - { icon: start-event-timer, label: "Start: timer", text: "At a date or on a cycle." }
+          - { icon: end-event-none, label: End event, text: "Thick border, one per outcome." }
+          - { icon: subprocess-collapsed, label: Sub-process, text: "Folds detail away." }
+      - num: 2
+        title: The work
+        items:
+          - { icon: user-task, label: User task, text: "A person at a form." }
+          - { icon: service-task, label: Service task, text: "A system, hands-off." }
+          - { icon: intermediate-event-catch-message, label: Await message, text: "It waits. Not a task!" }
+          - { icon: data-object, label: Data object, text: "The document in the process." }
+      - num: 3
+        title: Where the path splits
+        items:
+          - { icon: gateway-xor, label: "Exclusive (XOR)", text: "One or the other." }
+          - { icon: gateway-parallel, label: "Parallel (AND)", text: "And. All exits at once." }
+          - { icon: default-flow, label: Default flow, text: "Else branch, with a slash." }
+          - { icon: intermediate-event-catch-timer, label: Boundary timer, text: "Aborts the task." }
+      - num: 4
+        title: The participants
+        items:
+          - { icon: participant, label: Pool, text: "A participant or system." }
+          - { icon: lane, label: Lane, text: "Divides the pool." }
+          # The font has no message-flow glyph — only connection,
+          # connection-multi, conditional-flow and default-flow.
+          - label: Message flow
+            text: "How pools talk."
+            svg: >
+              <svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="7" r="2.6"/>
+              <path d="M7 7 H29" stroke-dasharray="4 3"/><path d="M29.5 3.4 L36.5 7 L29.5 10.6"/></svg>
+          - { icon: text-annotation, label: Annotation, text: "What symbols can't say." }
+
+  side:
+    - num: 5
+      title: "Check: the four rules"
+      rules:
+        - lead: "One in, one out."
+          text: "Exactly one arrow out of a task. Two are a hidden AND."
+        - lead: "What splits, merges alike."
+          text: "An XOR merges an XOR, an AND an AND. Every unmerged branch gets its own end."
+        - lead: "Gateways don't decide."
+          text: "The task before decides, the gateway only routes."
+        - lead: "Pools speak only by message."
+          text: "Never a sequence flow between pools, never a message flow within one."
+    - num: 2
+      title: How to name things
+      rules:
+        - lead: "Task: verb + object."
+          text: "'Review request', not 'Review'."
+        - lead: "Gateway: a question."
+          text: "'Approved?' Each exit carries the answer."
+        - lead: "Event: noun + participle."
+          text: "'Request received', the state, not the activity."
+        - lead: "Pool: who, not what."
+          text: "'HR Department', 'SAP', or the process name."
+        - lead: "One task = one result."
+          text: "One person, one result."
+
+# ════════════════════ PAGE 2 — events & practice ════════════════════
+page2:
+  heading: BPMN 2.0 · Events
+  subtitle: Every event type in its allowed variants, plus gateway behaviour and common mistakes
+
+  eventMatrix:
+    title: Event matrix
+    note: Events describe what happens in the process. Empty cells are not allowed in BPMN.
+    columnGroups:
+      - { label: Start, span: 3 }
+      - { label: Intermediate, span: 4 }
+      - { label: End, span: 1 }
+    columns:
+      - Standard
+      - Sub-process interrupting
+      - Sub-process non-interrupting
+      - Catching
+      - Boundary interrupting
+      - Boundary non-interrupting
+      - Throwing
+      - Standard
+    rows:
+      - label: Blank
+        text: Untyped; marks start and end.
+        cells: [start-event-none, null, null, null, null, null, intermediate-event-none, end-event-none]
+
+      - label: Message
+        text: Receiving and sending messages.
+        cells: [start-event-message, start-event-message, start-event-non-interrupting-message, intermediate-event-catch-message, intermediate-event-catch-message, intermediate-event-catch-non-interrupting-message, intermediate-event-throw-message, end-event-message]
+
+      - label: Timer
+        text: Point in time, duration or cycle.
+        cells: [start-event-timer, start-event-timer, start-event-non-interrupting-timer, intermediate-event-catch-timer, intermediate-event-catch-timer, intermediate-event-catch-non-interrupting-timer, null, null]
+
+      - label: Escalation
+        text: Notifies the next level up.
+        cells: [null, start-event-escalation, start-event-non-interrupting-escalation, null, intermediate-event-catch-escalation, intermediate-event-catch-non-interrupting-escalation, intermediate-event-throw-escalation, end-event-escalation]
+
+      - label: Conditional
+        text: Reacts to changed conditions.
+        cells: [start-event-condition, start-event-condition, start-event-non-interrupting-condition, intermediate-event-catch-condition, intermediate-event-catch-condition, intermediate-event-catch-non-interrupting-condition, null, null]
+
+      - label: Link
+        text: Connects two points in the same process.
+        cells: [null, null, null, intermediate-event-catch-link, null, null, intermediate-event-throw-link, null]
+
+      - label: Error
+        text: Raises and handles defined errors.
+        cells: [null, start-event-error, null, null, intermediate-event-catch-error, null, null, end-event-error]
+
+      - label: Cancel
+        text: Transactions only; cancels them.
+        cells: [null, null, null, null, intermediate-event-catch-cancel, null, null, end-event-cancel]
+
+      - label: Compensation
+        text: Undoes work already done.
+        cells: [null, start-event-compensation, null, null, intermediate-event-catch-compensation, null, intermediate-event-throw-compensation, end-event-compensation]
+
+      - label: Signal
+        text: Broadcast; any number of receivers react.
+        cells: [start-event-signal, start-event-signal, start-event-non-interrupting-signal, intermediate-event-catch-signal, intermediate-event-catch-signal, intermediate-event-catch-non-interrupting-signal, intermediate-event-throw-signal, end-event-signal]
+
+      - label: Multiple
+        text: One of several events occurs.
+        cells: [start-event-multiple, start-event-multiple, start-event-non-interrupting-multiple, intermediate-event-catch-multiple, intermediate-event-catch-multiple, intermediate-event-catch-non-interrupting-multiple, intermediate-event-throw-multiple, end-event-multiple]
+
+      - label: Multiple / parallel
+        text: All the listed events occur.
+        cells: [start-event-parallel-multiple, start-event-parallel-multiple, start-event-non-interrupting-parallel-multiple, intermediate-event-catch-parallel-multiple, intermediate-event-catch-parallel-multiple, intermediate-event-catch-non-interrupting-parallel-multiple, null, null]
+
+      - label: Terminate
+        text: Ends the process instance at once.
+        cells: [null, null, null, null, null, null, null, end-event-terminate]
+
+  more:
+    title: There's more
+    note: "Everything here is valid BPMN. You need none of it for your first model. Look it up when the case actually comes up."
+    groups:
+      - title: When something interrupts
+        hint: all 13 types on page 2
+        glyphs:
+          - { icon: intermediate-event-catch-error, label: Er­ror }
+          - { icon: intermediate-event-catch-escalation, label: Es­ca­la­tion }
+          - { icon: intermediate-event-catch-signal, label: Sig­nal }
+          - { icon: intermediate-event-catch-condition, label: Con­di­tion­al }
+      - title: Who or what acts
+        hint: changes execution
+        glyphs:
+          - { icon: manual-task, label: Man­ual }
+          - { icon: script-task, label: Script }
+          - { icon: business-rule-task, label: Rule }
+          - { icon: send-task, label: Send }
+      - title: How often, how deep
+        hint: repetition, nesting
+        glyphs:
+          - { icon: loop-marker, label: Loop }
+          - { icon: parallel-mi-marker, label: Mul­ti }
+          - { icon: subprocess-expanded, label: Ex­pand­ed }
+          - { icon: call-activity, label: Call }
+      - title: More gateways and ends
+        hint: after XOR and AND
+        glyphs:
+          - { icon: gateway-or, label: In­clu­sive }
+          - { icon: gateway-eventbased, label: Event }
+          - { icon: gateway-complex, label: Com­plex }
+          - { icon: end-event-terminate, label: Ter­mi­nate }
+      - title: Data and extras
+        hint: around the flow
+        glyphs:
+          - { icon: data-store, label: Store }
+          - { icon: data-input, label: In­put }
+          - { icon: data-output, label: Out­put }
+          - { icon: group, label: Group }
+      # Each one here is the counterpart to something the card already shows:
+      # Receive↔Send, Sequential↔Parallel, Conditional↔Default flow,
+      # compensation marker↔compensation event (in the matrix).
+      - title: The counterparts
+        hint: match to what's shown
+        glyphs:
+          - { icon: receive-task, label: Re­ceive }
+          - { icon: sequential-mi-marker, label: Se­quen­tial }
+          - { icon: conditional-flow, label: Con­di­tion­al flow }
+          - { icon: compensation-marker, label: Com­pen­sa­tion }
+
+  side:
+    - title: Gateway behaviour
+      note: The same symbol behaves differently when splitting than when merging.
+      table:
+        columns: [Gateway, Splitting, Merging]
+        rows:
+          - ["Exclusive (XOR)", "Exactly one path; the conditions must be mutually exclusive", "Doesn't wait, every arriving token passes straight on"]
+          - ["Parallel (AND)", "All paths at once", "Waits for all incoming paths"]
+          - ["Inclusive (OR)", "One or more paths", "Waits for every path actually activated"]
+          - ["Event-based", "The first event to occur wins", "Merge it via an exclusive gateway"]
+
+    - title: Common mistakes
+      note: Almost every modelling error comes from gateway pairs that don't match.
+      cases:
+        # Branch pictures: gateway → two parallel branches with one task each →
+        # gateway. The tasks are needed so the branches aren't read as a single
+        # rectangle.
+        - name: Deadlock
+          text: An XOR activates only one path, but the AND behind it waits for both. The token stalls forever.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M11.5 23.5 L20.5 32.5 M20.5 23.5 L11.5 32.5"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M124 21 V35 M117 28 H131"/>
+            <path d="M134 28 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M11.5 23.5 L20.5 32.5 M20.5 23.5 L11.5 32.5"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M119.5 23.5 L128.5 32.5 M128.5 23.5 L119.5 32.5"/>
+            <path d="M134 28 H140"/></svg>
+
+        - name: Multi-merge
+          text: An AND splits into two paths, but the XOR behind it forwards each separately. Everything after runs twice.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M16 21 V35 M9 28 H23"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M119.5 23.5 L128.5 32.5 M128.5 23.5 L119.5 32.5"/>
+            <path d="M134 28 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 28 H6"/>
+            <path d="M16 18 L26 28 L16 38 L6 28 Z"/><path d="M16 21 V35 M9 28 H23"/>
+            <path d="M26 28 H34 V10 H39"/><path d="M39 7 L42 10 L39 13"/><rect x="42" y="2" width="32" height="16" rx="2"/>
+            <path d="M74 10 H106 V28 H111"/>
+            <path d="M26 28 H34 V46 H39"/><path d="M39 43 L42 46 L39 49"/><rect x="42" y="38" width="32" height="16" rx="2"/>
+            <path d="M74 46 H106 V28 H111"/><path d="M111 25 L114 28 L111 31"/>
+            <path d="M124 18 L134 28 L124 38 L114 28 Z"/><path d="M124 21 V35 M117 28 H131"/>
+            <path d="M134 28 H140"/></svg>
+
+        - name: Livelock
+          text: An AND inside the loop spawns an extra token on every pass. The loop never ends.
+          bad: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 20 H12"/>
+            <path d="M22 10 L32 20 L22 30 L12 20 Z"/><path d="M17.5 15.5 L26.5 24.5 M26.5 15.5 L17.5 24.5"/>
+            <path d="M32 20 H52"/><path d="M49 17 L52 20 L49 23"/>
+            <rect x="52" y="10" width="36" height="20" rx="3"/>
+            <path d="M88 20 H104"/><path d="M101 17 L104 20 L101 23"/>
+            <path d="M114 10 L124 20 L114 30 L104 20 Z"/><path d="M114 13 V27 M107 20 H121"/>
+            <path d="M114 30 V48 H22 V30"/><path d="M19 33 L22 30 L25 33"/>
+            <path d="M124 20 H140"/></svg>
+          good: >
+            <svg viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linejoin="round" stroke-linecap="round"><path d="M0 20 H12"/>
+            <path d="M22 10 L32 20 L22 30 L12 20 Z"/><path d="M17.5 15.5 L26.5 24.5 M26.5 15.5 L17.5 24.5"/>
+            <path d="M32 20 H52"/><path d="M49 17 L52 20 L49 23"/>
+            <rect x="52" y="10" width="36" height="20" rx="3"/>
+            <path d="M88 20 H104"/><path d="M101 17 L104 20 L101 23"/>
+            <path d="M114 10 L124 20 L114 30 L104 20 Z"/><path d="M109.5 15.5 L118.5 24.5 M118.5 15.5 L109.5 24.5"/>
+            <path d="M114 30 V48 H22 V30"/><path d="M19 33 L22 30 L25 33"/>
+            <path d="M124 20 H140"/></svg>

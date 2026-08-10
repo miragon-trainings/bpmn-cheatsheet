@@ -4,8 +4,8 @@
 //
 // Two stages, both deterministic:
 //   1. every content/*.bpmn is rendered to SVG by bpmn-js (the bpmn.io renderer)
-//   2. content/cheatsheet.yaml + the Handlebars theme become a paginated PDF
-//      via Paged.js in headless Chrome
+//   2. each edition's YAML + the Handlebars theme become a paginated PDF
+//      via Paged.js in headless Chrome (see EDITIONS below)
 //
 // Everything the renderer needs is bundled in src/theme/resources, so the build
 // is offline and reproducible.
@@ -61,11 +61,26 @@ function readCss(): string {
         .join("\n");
 }
 
-function renderHtml(data: unknown): string {
+// One PDF per language edition. Each pairs a YAML content file with an output
+// PDF and a document language (the `lang` attribute drives hyphenation). The
+// worked example is baked into a language-specific SVG, so every edition's YAML
+// references its own diagram via `svgFile`.
+interface Edition {
+    source: string; // content/<file>.yaml
+    pdf: string; // out/<file>.pdf
+    lang: string; // <html lang="…">
+}
+
+const EDITIONS: Edition[] = [
+    { source: "cheatsheet-de.yaml", pdf: "bpmn-cheatsheet-de.pdf", lang: "de" },
+    { source: "cheatsheet-en.yaml", pdf: "bpmn-cheatsheet-en.pdf", lang: "en" },
+];
+
+function renderHtml(data: unknown, lang: string): string {
     Handlebars.registerHelper("add", (a: number, b: number) => a + b);
     const template = Handlebars.compile(fs.readFileSync(path.join(THEME, "cheatsheet.hbs"), "utf8"));
     return `<!doctype html>
-<html lang="de">
+<html lang="${lang}">
   <head>
     <meta charset="utf-8" />
     <title>BPMN 2.0 — Cheat Sheet</title>
@@ -78,8 +93,8 @@ ${template(data)}
 `;
 }
 
-function buildPdf(): void {
-    const source = path.join(CONTENT, "cheatsheet.yaml");
+function buildPdf(edition: Edition): void {
+    const source = path.join(CONTENT, edition.source);
     const data = inlineSvgFiles(parse(fs.readFileSync(source, "utf8")));
 
     fs.mkdirSync(OUT, { recursive: true });
@@ -90,9 +105,9 @@ function buildPdf(): void {
     }
 
     const html = path.join(OUT, "cheatsheet.tmp.html");
-    const pdf = path.join(OUT, "bpmn-cheatsheet.pdf");
+    const pdf = path.join(OUT, edition.pdf);
     try {
-        fs.writeFileSync(html, renderHtml(data), "utf8");
+        fs.writeFileSync(html, renderHtml(data, edition.lang), "utf8");
         execFileSync(process.execPath, [PDF_WORKER, html, pdf], { stdio: "inherit" });
         console.log(`  ✓ PDF: ${path.relative(ROOT, pdf)}`);
     } finally {
@@ -104,4 +119,4 @@ function buildPdf(): void {
 }
 
 await renderDiagrams();
-buildPdf();
+for (const edition of EDITIONS) buildPdf(edition);
