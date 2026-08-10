@@ -27,9 +27,9 @@ page1:
       hero: true
       # viewBox 860 breit => 1 Einheit = 0,2 mm. Die viewBox-Breite ist die
       # einzige Stellschraube für die Schriftgröße im Bild: 12 Einheiten = 6,8 pt.
-      # Erzeugt aus content/beispielprozess.bpmn durch
+      # Erzeugt aus content/beispielprozess-de.bpmn durch
       # `npm run build` — echtes BPMN, gezeichnet von bpmn-js.
-      svgFile: beispielprozess.svg
+      svgFile: beispielprozess-de.svg
       caption:
         lead: Das BPMN-Modell soll aussagen
         text: Wer macht was, wann und worauf.
