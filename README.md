@@ -1,103 +1,96 @@
-# BPMN 2.0 — Cheat Sheet
+# BPMN 2.0 Cheat Sheet
 
-Zweiseitiges Referenzblatt zu BPMN 2.0 (A4 quer, für Duplexdruck auf **ein** Blatt),
-gebaut für Menschen, die ihr **erstes** Prozessmodell erstellen.
+A two-page reference sheet for BPMN 2.0 (A4 landscape, made to print duplex on **one**
+sheet), built for people creating their **first** process model.
 
-**→ [out/bpmn-cheatsheet.pdf](out/bpmn-cheatsheet.pdf)**
+**→ [Download the PDF](out/bpmn-cheatsheet.pdf)**
 
-| | Inhalt |
+## What this is
+
+Most BPMN references throw fifty symbols at you as equal peers. This one doesn't. It's
+deliberately **two-tier**. Everything you need for a first model is big and comes with a
+sentence that explains it. Everything else sits in a muted "there's more" register. Twenty
+symbols at full size, twenty as a hint, so a newcomer knows where to start.
+
+| | Contents |
 |---|---|
-| **Seite 1** | Beispielprozess · „So baust du dein erstes Modell" in fünf Schritten · „Vom Text zum Modell" mit Extraktionsregeln · das Vokabular fürs erste Modell · die fünf Grundregeln · Benennungskonventionen |
-| **Seite 2** | vollständige Ereignis-Matrix (13 Typen × 8 Ausprägungen) · Gateway-Verhalten beim Verzweigen und Zusammenführen · typische Fehler (Deadlock, Multimerge, Livelock) mit Falsch/Richtig-Bildern · Register „Es gibt noch mehr" |
+| **Page 1** | An example process · "How to build your first model" in five steps · "From text to model" with extraction rules · the vocabulary for a first model · the five ground rules · naming conventions |
+| **Page 2** | The full event matrix (13 types × 8 variants) · gateway behavior when splitting and merging · common mistakes (deadlock, multi-merge, livelock) with wrong/right illustrations · a "there's more" register |
 
-Die Seite ist bewusst **zweiklassig** gewichtet: was man für das erste Modell braucht,
-steht groß und mit Erklärsatz; alles Weitere erscheint als gedämpftes Register. Zwanzig
-Symbole in voller Größe, zwanzig als Hinweis — statt fünfzig gleichrangig nebeneinander.
+## Build it yourself
 
-## Bauen
+We check the finished PDF into `out/`, so you can download it without building. To
+regenerate it:
 
 ```bash
 npm install
 npm run build
 ```
 
-Braucht **Node ≥ 22.6** (das Projekt führt TypeScript ohne Build-Schritt aus) und lädt
-beim Installieren ein Chromium für Puppeteer. Der Build läuft danach offline.
+Requires **Node ≥ 22.6** (the project runs TypeScript with no build step) and downloads a
+Chromium for Puppeteer on install. The build itself runs offline. It has two stages:
 
-Zwei Stufen:
+1. `content/beispielprozess.bpmn` → SVG, drawn by **bpmn-js**, the bpmn.io renderer (the
+   same one used in the Camunda Modeler).
+2. `content/cheatsheet.yaml` + a Handlebars theme → HTML → PDF via **Paged.js** in
+   headless Chrome.
 
-1. `content/beispielprozess.bpmn` → SVG, gezeichnet von **bpmn-js**, dem Renderer von
-   bpmn.io (derselbe wie im Camunda Modeler)
-2. `content/cheatsheet.yaml` + Handlebars-Theme → HTML → PDF über **Paged.js** in
-   headless Chrome
+## Contributing
 
-## Inhalte ändern
+We welcome contributions. Corrections, clearer wording, and layout fixes especially. Open
+an issue to discuss a change, or send a pull request. Most edits don't touch the build
+code:
 
-| Was | Wo |
+| To change | Edit |
 |---|---|
-| Texte, Symbole, Reihenfolge | `content/cheatsheet.yaml` |
-| Beispielprozess | `content/beispielprozess.bpmn` — in [Camunda Modeler](https://camunda.com/download/modeler/) oder auf [demo.bpmn.io](https://demo.bpmn.io) öffnen |
-| Layout, Farben, Typografie | `src/theme/cheatsheet.css` |
-| Struktur der Seiten | `src/theme/cheatsheet.hbs` |
+| Text, symbols, ordering | `content/cheatsheet.yaml` |
+| The example process | `content/beispielprozess.bpmn`, opened in the [Camunda Modeler](https://camunda.com/download/modeler/) or on [demo.bpmn.io](https://demo.bpmn.io) |
+| Layout, colors, typography | `src/theme/cheatsheet.css` |
+| Page structure | `src/theme/cheatsheet.hbs` |
 
-`content/cheatsheet.yaml` kennt die Kartentypen `items` (Symbol + Label + Text,
-`compact: true` zweispaltig), `rules`, `table`, `figure`, `prose` sowie die
-Seite-1-Bausteine `plan`, `vocab` und `glyphstrip`.
+Run `npm run build` and check the resulting PDF before opening a PR.
 
-Die Ziffern in `plan.steps[].num` und `vocab.groups[].num` **müssen übereinstimmen** —
-sie verbinden Bauschritt und Symbolgruppe über zwei getrennte Karten hinweg.
+**Good to know when editing:**
 
-## Fallstricke, die Zeit gekostet haben
+- **The height budget is hard.** Both pages sit at ~100% capacity. If content overflows,
+  Paged.js silently spills onto a third page. Check the *page envelope*, not individual
+  cards (`sheetPage.scrollHeight > sheetPage.clientHeight`).
+- **In the vocabulary grid, one two-line entry stretches the whole grid row.** All four
+  entries in a row must stay single-line. The limit is roughly 32 characters.
+- **The digits in `plan.steps[].num` and `vocab.groups[].num` must match.** They connect a
+  build step to its symbol group across two separate cards.
+- **Keep the BPMN model compact and flat (~2:1).** bpmn-js renders labels at a fixed pixel
+  size relative to the model's coordinate space, so a stretched-out model gets tiny type.
 
-**Das Höhenbudget ist hart.** Beide Seiten liegen bei rund 100 % Kapazität. Passt etwas
-nicht, erzeugt Paged.js still eine dritte Seite. Prüfe die **Seitenhülle**, nicht die
-einzelnen Karten — eine Karte kann passen, während die Spalte ihr Band sprengt:
+## License
 
-```js
-sheetPage.scrollHeight > sheetPage.clientHeight   // das ist der verlässliche Test
-```
+The content of this repository is under **no explicit license**; all rights belong to
+Miragon GmbH. **Choose a license before any third-party reuse.**
 
-**Im Vokabularraster streckt ein zweizeiliger Eintrag die ganze Rasterzeile.** Einzelne
-Texte zu kürzen bringt nichts — alle vier einer Zeile müssen einzeilig werden. Die Grenze
-liegt bei rund 32 Zeichen.
+Bundled third-party components:
 
-**bpmn-js zeichnet Labels mit fester Pixelgröße** relativ zum Koordinatenraum des Modells.
-Ein weit auseinandergezogenes Modell bekommt winzige Schrift: bei 1410 Einheiten Breite
-landet man bei 4,3 pt, bei rund 990 Einheiten bei lesbaren 6,7 pt. Halte die
-`dc:Bounds` im BPMN kompakt und das Modell flach (etwa 2:1) — es füllt ein 176 mm
-breites Band.
-
-**Aufgaben brauchen mindestens 52 Einheiten Höhe**, sonst zentriert bpmn-js die
-Beschriftung in den Typmarker in der linken oberen Ecke hinein.
-
-**Nachbar-Kombinatoren im CSS (`.a + .b::before`) überleben Paged.js nicht** — es baut das
-DOM in Seitenfragmente um. Trennzeichen und Ähnliches gehören ins Template.
-
-## Lizenzen
-
-Der Inhalt dieses Repos steht unter keiner ausdrücklichen Lizenz; alle Rechte liegen bei
-der Miragon GmbH. **Vor einer Weiterverwendung durch Dritte ist eine Lizenz zu wählen.**
-
-Mitgelieferte Fremdbestandteile:
-
-| Bestandteil | Lizenz |
+| Component | License |
 |---|---|
-| [Barlow Semi Condensed](https://github.com/jpt/barlow) (`src/theme/resources/barlow-*.woff2`) | SIL OFL 1.1 — [Lizenztext](src/theme/resources/barlow-LICENSE.txt) |
-| [bpmn-font](https://github.com/bpmn-io/bpmn-font) (`src/theme/resources/bpmn.woff2`) | SIL OFL 1.1 — [Lizenztext](src/theme/resources/bpmn-font-LICENSE.txt) |
-| [bpmn-js](https://github.com/bpmn-io/bpmn-js) (Abhängigkeit) | MIT mit Zusatzklausel zum bpmn.io-Wasserzeichen |
-| BPMN-Symbolik | OMG-Standard BPMN 2.0.2, frei verwendbar |
-| Miragon-Logo | Marke der Miragon GmbH |
+| [Barlow Semi Condensed](https://github.com/jpt/barlow) (`src/theme/resources/barlow-*.woff2`) | SIL OFL 1.1 ([license text](src/theme/resources/barlow-LICENSE.txt)) |
+| [bpmn-font](https://github.com/bpmn-io/bpmn-font) (`src/theme/resources/bpmn.woff2`) | SIL OFL 1.1 ([license text](src/theme/resources/bpmn-font-LICENSE.txt)) |
+| [bpmn-js](https://github.com/bpmn-io/bpmn-js) (dependency) | MIT, with a clause on the bpmn.io watermark |
+| BPMN notation | OMG standard BPMN 2.0.2, free to use |
+| Miragon logo | Trademark of Miragon GmbH |
 
-> **Zur bpmn-js-Klausel.** Die Lizenz verlangt, dass der Quellcode für das
-> bpmn.io-Wasserzeichen nicht entfernt oder verändert wird und dass es in Websites und
-> Anwendungen sichtbar bleibt. Der `saveSVG()`-Export der Bibliothek enthält **kein**
-> sichtbares Wasserzeichen — dieses gehört zum interaktiven Viewer-Canvas. Wir nutzen den
-> dokumentierten Exportweg unverändert und lassen die Attribution
-> (`<!-- created with bpmn-js / http://bpmn.io -->`) im erzeugten SVG stehen. Für die
-> Verbreitung des PDFs außerhalb des Hauses ist das einmal rechtlich zu bestätigen.
+> **On the bpmn-js clause.** Its license requires that the bpmn.io watermark source not be
+> removed or altered and that it stay visible in websites and apps. The library's
+> `saveSVG()` export contains **no** visible watermark. That watermark belongs to the
+> interactive viewer canvas. We use the documented export path unchanged and keep the
+> attribution comment (`<!-- created with bpmn-js / http://bpmn.io -->`) in the generated
+> SVG. Confirm this once, legally, before distributing the PDF externally.
 
-**Die Schrift ist bewusst nicht die Hausschrift.** Calibre ist kommerziell lizenziert und
-darf in einem öffentlichen Repository nicht mitgeliefert werden. Barlow Semi Condensed
-wurde als Ersatz durch Messung ausgewählt: deutscher Fließtext setzt 1,6 % breiter als in
-Calibre, womit das millimetergenau gesetzte Layout unverändert trägt. Die nächstbesten
-offenen Alternativen lagen 9 – 26 % darüber und hätten es gesprengt.
+The font is deliberately not the Miragon house font. Calibre is commercially licensed and
+can't ship in a public repo. We measured Barlow Semi Condensed as a drop-in replacement:
+German body text sets 1.6% wider than in Calibre, close enough that the millimeter-precise
+layout still holds.
+
+## Want to go deeper?
+
+This cheat sheet gets you to your first model. It won't make your team fluent. When you're
+ready for that, Miragon's **[BPMN Training](https://miragon.io/trainings/bpmn-training/)**
+works hands-on with your own processes, so your team can model on its own afterward.
