@@ -45,7 +45,7 @@ page1:
       <b>otherwise it explains the rejection</b>. Then <b>it communicates the decision</b>.
     rules:
       - lead: "What triggers it?"
-        text: "Becomes the start event — here the incoming request."
+        text: "Becomes the start event, here the incoming request."
       - lead: "Who does what?"
         text: "Every 'X does Y' becomes a task in X's lane."
       - lead: "What does it depend on?"
@@ -61,7 +61,7 @@ page1:
     steps:
       - num: 1
         lead: "Build the skeleton."
-        text: "Start event, two to five tasks, end event — in one line."
+        text: "Start event, two to five tasks, end event, in one line."
         done: "Done when every outcome has an end of its own."
       - num: 2
         lead: "Name everything."
@@ -69,7 +69,7 @@ page1:
         done: "Done when every box is clear without asking."
       - num: 3
         lead: "Add the branches."
-        text: "Where the path splits, place a diamond — with a question on it."
+        text: "Where the path splits, place a gateway, with a question on it."
         done: "Done when every branch is merged or ends on its own."
       - num: 4
         lead: "Add the participants."
@@ -84,7 +84,7 @@ page1:
   vocab:
     title: The vocabulary for your first model
     forms:
-      head: The four shapes — BPMN has no other basic forms
+      head: The four shapes. BPMN has no other basic forms
       items:
         - { icon: start-event-none, label: "Circle = event", text: "Something happens." }
         - { icon: task, label: "Rectangle = task", text: "Something gets done." }
@@ -108,7 +108,7 @@ page1:
       - num: 3
         title: Where the path splits
         items:
-          - { icon: gateway-xor, label: "Exclusive (XOR)", text: "Either — or." }
+          - { icon: gateway-xor, label: "Exclusive (XOR)", text: "One or the other." }
           - { icon: gateway-parallel, label: "Parallel (AND)", text: "And. All exits at once." }
           - { icon: default-flow, label: Default flow, text: "Else branch, with a slash." }
           - { icon: intermediate-event-catch-timer, label: Boundary timer, text: "Aborts the task." }
@@ -134,9 +134,9 @@ page1:
         - lead: "One in, one out."
           text: "Exactly one arrow out of a task. Two are a hidden AND."
         - lead: "What splits, merges alike."
-          text: "An XOR merges an XOR, an AND an AND — else an end of its own."
+          text: "An XOR merges an XOR, an AND an AND, else an end of its own."
         - lead: "Gateways don't decide."
-          text: "The task before decides — the diamond only routes."
+          text: "The task before decides, the gateway only routes."
         - lead: "Waiting isn't work."
           text: "'Wait for approval' is an intermediate event, not a task."
         - lead: "Pools speak only by message."
@@ -145,19 +145,19 @@ page1:
       title: How to name things
       rules:
         - lead: "Task: verb + object."
-          text: "'Review request' — not 'Review'."
+          text: "'Review request', not 'Review'."
         - lead: "Gateway: a question."
-          text: "'Approved?' — each exit carries the answer."
+          text: "'Approved?' Each exit carries the answer."
         - lead: "Event: noun + participle."
-          text: "'Request received' — the state, not the activity."
+          text: "'Request received', the state, not the activity."
         - lead: "Pool: who, not what."
-          text: "'HR Department', 'SAP' — never the process name."
+          text: "'HR Department', 'SAP', never the process name."
         - lead: "One task = one result."
           text: "One person, one sitting, one result."
 
 # ════════════════════ PAGE 2 — events & practice ════════════════════
 page2:
-  heading: BPMN 2.0 — Events
+  heading: BPMN 2.0 · Events
   subtitle: Every event type in its allowed variants, plus gateway behaviour and common mistakes
 
   eventMatrix:
@@ -231,7 +231,7 @@ page2:
 
   more:
     title: There's more
-    note: "Everything here is valid BPMN. You need none of it for your first model — look it up when the case actually comes up."
+    note: "Everything here is valid BPMN. You need none of it for your first model. Look it up when the case actually comes up."
     groups:
       - title: When something interrupts
         hint: all 13 types on page 2
@@ -285,7 +285,7 @@ page2:
       table:
         columns: [Gateway, Splitting, Merging]
         rows:
-          - ["Exclusive (XOR)", "Exactly one path; the conditions must be mutually exclusive", "Doesn't wait — every arriving token passes straight on"]
+          - ["Exclusive (XOR)", "Exactly one path; the conditions must be mutually exclusive", "Doesn't wait, every arriving token passes straight on"]
           - ["Parallel (AND)", "All paths at once", "Waits for all incoming paths"]
           - ["Inclusive (OR)", "One or more paths", "Waits for every path actually activated"]
           - ["Event-based", "The first event to occur wins", "Merge it via an exclusive gateway"]

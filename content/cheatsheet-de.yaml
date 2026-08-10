@@ -45,7 +45,7 @@ page1:
       <b>sonst begründet er die Absage</b>. Danach <b>teilt er die Entscheidung mit</b>.
     rules:
       - lead: "Was löst aus?"
-        text: "Wird zum Startereignis — hier der eingehende Antrag."
+        text: "Wird zum Startereignis, hier der eingehende Antrag."
       - lead: "Wer tut was?"
         text: "Jedes „X tut Y“ wird zur Aufgabe in der Lane von X."
       - lead: "Wovon hängt es ab?"
@@ -61,7 +61,7 @@ page1:
     steps:
       - num: 1
         lead: "Gerüst bauen."
-        text: "Startereignis, zwei bis fünf Aufgaben, Endereignis — in einer Linie."
+        text: "Startereignis, zwei bis fünf Aufgaben, Endereignis, in einer Linie."
         done: "Fertig, wenn jedes Ergebnis sein eigenes Ende hat."
       - num: 2
         lead: "Benennen."
@@ -69,7 +69,7 @@ page1:
         done: "Fertig, wenn jeder Kasten ohne Rückfrage verständlich ist."
       - num: 3
         lead: "Verzweigungen setzen."
-        text: "Wo sich der Weg teilt, kommt eine Raute — mit einer Frage daran."
+        text: "Wo sich der Weg teilt, kommt ein Gateway, mit einer Frage daran."
         done: "Fertig, wenn jeder Zweig zusammengeführt ist oder eigen endet."
       - num: 4
         lead: "Beteiligte ergänzen."
@@ -84,7 +84,7 @@ page1:
   vocab:
     title: Das Vokabular für dein erstes Modell
     forms:
-      head: Die vier Formen — mehr Grundformen hat BPMN nicht
+      head: Die vier Formen. Mehr Grundformen hat BPMN nicht
       items:
         - { icon: start-event-none, label: "Kreis = Ereignis", text: "Etwas passiert." }
         - { icon: task, label: "Rechteck = Aufgabe", text: "Etwas wird getan." }
@@ -108,7 +108,7 @@ page1:
       - num: 3
         title: Wo der Weg sich teilt
         items:
-          - { icon: gateway-xor, label: "Exklusiv (XOR)", text: "Entweder — oder." }
+          - { icon: gateway-xor, label: "Exklusiv (XOR)", text: "Eins von beiden." }
           - { icon: gateway-parallel, label: "Parallel (AND)", text: "Und. Alle Ausgänge zugleich." }
           - { icon: default-flow, label: Standardfluss, text: "Sonst-Zweig mit Querstrich." }
           - { icon: intermediate-event-catch-timer, label: Frist am Rand, text: "Bricht die Aufgabe ab." }
@@ -134,9 +134,9 @@ page1:
         - lead: "Ein Eingang, ein Ausgang."
           text: "Genau ein Pfeil aus einer Aufgabe. Zwei sind ein verstecktes AND."
         - lead: "Was sich öffnet, schließt sich gleich."
-          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND — sonst eigenes Ende."
+          text: "Ein XOR führt ein XOR zusammen, ein AND ein AND, sonst eigenes Ende."
         - lead: "Gateways entscheiden nicht."
-          text: "Entschieden wird in der Aufgabe davor — die Raute lenkt nur."
+          text: "Entschieden wird in der Aufgabe davor, das Gateway lenkt nur."
         - lead: "Warten ist keine Arbeit."
           text: "„Auf Freigabe warten“ ist ein Zwischenereignis, keine Aufgabe."
         - lead: "Pools sprechen nur über Nachrichten."
@@ -145,19 +145,19 @@ page1:
       title: So benennst du
       rules:
         - lead: "Aufgabe: Verb + Objekt."
-          text: "„Antrag prüfen“ — nicht „Prüfung“."
+          text: "„Antrag prüfen“, nicht „Prüfung“."
         - lead: "Gateway: eine Frage."
-          text: "„Genehmigt?“ — jeder Ausgang trägt die Antwort."
+          text: "„Genehmigt?“ Jeder Ausgang trägt die Antwort."
         - lead: "Ereignis: Substantiv + Partizip."
-          text: "„Antrag eingegangen“ — der Zustand, nicht die Tätigkeit."
+          text: "„Antrag eingegangen“, der Zustand, nicht die Tätigkeit."
         - lead: "Pool: wer, nicht was."
-          text: "„Personalabteilung“, „SAP“ — nie der Prozessname."
+          text: "„Personalabteilung“, „SAP“, nie der Prozessname."
         - lead: "Eine Aufgabe = ein Ergebnis."
           text: "Eine Person, ein Termin, ein Ergebnis."
 
 # ════════════════════ SEITE 2 — Ereignisse & Praxis ════════════════════
 page2:
-  heading: BPMN 2.0 — Ereignisse
+  heading: BPMN 2.0 · Ereignisse
   subtitle: Alle Ereignistypen in ihren zulässigen Ausprägungen, dazu Gateway-Verhalten und typische Fehler
 
   eventMatrix:
@@ -231,7 +231,7 @@ page2:
 
   more:
     title: Es gibt noch mehr
-    note: "Alles hier ist gültiges BPMN. Für dein erstes Modell brauchst du nichts davon — schlag es nach, wenn der Fall wirklich auftritt."
+    note: "Alles hier ist gültiges BPMN. Für dein erstes Modell brauchst du nichts davon. Schlag es nach, wenn der Fall wirklich auftritt."
     groups:
       - title: Wenn etwas dazwischenkommt
         hint: alle 13 Typen auf Seite 2
@@ -285,7 +285,7 @@ page2:
       table:
         columns: [Gateway, Verzweigen, Zusammenführen]
         rows:
-          - ["Exklusiv (XOR)", "Genau ein Pfad; die Bedingungen müssen sich ausschließen", "Wartet nicht — jeder ankommende Token läuft sofort weiter"]
+          - ["Exklusiv (XOR)", "Genau ein Pfad; die Bedingungen müssen sich ausschließen", "Wartet nicht, jeder ankommende Token läuft sofort weiter"]
           - ["Parallel (AND)", "Alle Pfade gleichzeitig", "Wartet auf alle eingehenden Pfade"]
           - ["Inklusiv (OR)", "Ein oder mehrere Pfade", "Wartet auf alle tatsächlich aktivierten Pfade"]
           - ["Ereignisbasiert", "Das zuerst eintretende Ereignis gewinnt", "Über ein exklusives Gateway zusammenführen"]

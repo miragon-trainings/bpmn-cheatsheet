@@ -6,7 +6,7 @@
     <bpmn:messageFlow id="Flow_04zxmi4" sourceRef="Activity_0iuo7u7" targetRef="Participant_18yn1tr" />
     <bpmn:messageFlow id="Flow_0ukulrd" sourceRef="Participant_18yn1tr" targetRef="Event_0eb9d9x" />
     <bpmn:textAnnotation id="TextAnnotation_0bu9pud">
-      <bpmn:text>External pools stay empty — not our responsibility.</bpmn:text>
+      <bpmn:text>External pools stay empty, not our responsibility.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:association id="Association_0iyy5yp" associationDirection="None" sourceRef="Participant_18yn1tr" targetRef="TextAnnotation_0bu9pud" />
   </bpmn:collaboration>

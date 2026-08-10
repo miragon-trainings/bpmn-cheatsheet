@@ -12,7 +12,7 @@ import { ROOT, THEME_RESOURCES } from "./paths.ts";
 const VIEWER = path.join(ROOT, "node_modules/bpmn-js/dist/bpmn-viewer.production.min.js");
 
 const FONT = "Barlow Semi Condensed";
-const BRAND_INK = "#0F172A";
+const BRAND_INK = "#1D1D1D";
 
 function brandify(svg: string): string {
     return (
